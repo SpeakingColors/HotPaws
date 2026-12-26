@@ -3,7 +3,7 @@
  <div class="cheek l" data-tip="Wood cheek. Double click to reset the window to 100%."></div>
  <div id="ui">
   <header>
-   <div class="brand">@@LOGO@@<div class="bt"><div class="bn">Hot <span style="color:#FF7BB1">Paws</span> Saturator <span class="ver">v0.1.0</span></div><div class="bs">Studio 87 · heat for every range</div></div></div>
+   <div class="brand">@@LOGO@@<div class="bt"><div class="bn">Hot <span style="color:#FF7BB1">Paws</span> Saturator <span class="ver">v0.2.0</span></div><div class="bs">Studio 87 · heat for every range</div></div></div>
    <div class="pbar">@@PRESETS@@</div>
    <div class="pbar"><button class="btn" id="undo" data-tip="Undo. Shortcut Ctrl Z.">Undo</button><button class="btn" id="redo" data-tip="Redo. Shortcut Ctrl Shift Z.">Redo</button><div class="vsep"></div><button class="btn" id="ab" data-tip="A/B: two settings to compare. Click to switch between them.">A</button><button class="btn" id="abcopy" data-tip="Copy this setting to the other side of A/B.">Copy</button></div>
    <div class="sp"></div>
@@ -16,9 +16,9 @@
      <div id="tabs2"><span class="lbl" style="padding:3px 4px 0 8px">Ranges</span><button class="tab" id="badd" data-tip="Split the chosen range in two (up to 6). Double click the display splits it right there.">Split</button><button class="tab" id="bdel" data-tip="Join the chosen range with the one next to it. Double click a border does the same.">Join</button></div>
     </div>
     <div id="edit">
-     <div class="card blk" id="kSty"><h4>Style <small id="nband"></small></h4><div id="styles"></div></div>
-     <div class="card blk" id="kHeat"><h4>Heat <span class="hb"><button class="btn mini" id="bon" data-tip="Saturation of this range on or off. Alt click a dot does the same.">On</button><button class="btn mini" id="bsolo" data-tip="Solo: hear only this range.">Solo</button><button class="btn mini" id="bmute" data-tip="Mute: take this range out.">Mute</button></span></h4><div class="heatrow"><canvas id="curve" data-tip="How this range is bent right now: in from left to right, out from bottom to top. The dot follows your sound."></canvas><div class="kn big" data-k="drive"></div><div class="col2"><div class="kn" data-k="mix"></div></div><div class="kn" data-k="level"></div></div></div>
-     <div class="card blk" id="kChar"><h4>Character</h4><div class="row"><div class="kn" data-k="tone"></div><div class="kn" data-k="dyn"></div><div class="kn" data-k="width"></div></div><div class="row"><div class="kn mini2" data-k="fb"></div><div class="kn mini2" data-k="fbf"></div></div></div>
+     <div class="card blk" id="kHeat"><h4>Heat <small id="nband"></small><span class="hb"><button class="btn mini" id="bon" data-tip="Saturation of this range on or off. Alt click a dot does the same.">On</button><button class="btn mini" id="bsolo" data-tip="Solo: hear only this range.">Solo</button><button class="btn mini" id="bmute" data-tip="Mute: take this range out.">Mute</button></span></h4><div class="heatrow"><canvas id="curve" data-tip="How this range is bent right now: in from left to right, out from bottom to top. The dot follows your sound."></canvas><div class="kn big" data-k="drive"></div><div class="kn" data-k="mix"></div><div class="kn" data-k="level"></div></div></div>
+     <div class="card blk" id="kChar"><h4>Character</h4><div class="dds"><div class="dd" id="dType" tabindex="0" role="listbox" aria-label="Type" data-tip="Type of saturation. Click for the list, or use the mouse wheel or the arrow keys."><span class="tx"></span><i>&#9662;</i></div><div class="dd" id="dSty" tabindex="0" role="listbox" aria-label="Style"><span class="tx"></span><b data-d="-1">&#9664;</b><b data-d="1">&#9654;</b></div></div><div class="row"><div class="kn" data-k="tone"></div><div class="kn" data-k="dyn"></div><div class="kn" data-k="fb"></div><div class="kn" data-k="fbf"></div></div></div>
+     <div class="card blk" id="kSter"><h4>Stereo</h4><canvas id="phase" data-tip="Mono check for this range: right is safe, left means it gets thinner when everything is played in mono."></canvas><div class="row"><div class="kn" data-k="width"></div><div class="kn" data-k="turbo"></div></div></div>
      <div class="card blk" id="kMove"><h4>Movement <canvas id="lfo" data-tip="The movement right now."></canvas></h4><div class="seg wide" id="srcs" data-tip="What moves the drive of this range. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."></div><div class="row"><div class="kn" data-k="mod"></div><div class="g2"><div class="seg wide" id="rates" data-tip="Length of the wave, in time with your song. Shared by all ranges."></div><div class="seg wide" id="waves" data-tip="Shape of the wave. Shared by all ranges."></div></div></div></div>
      <div class="card blk" id="kOut"><h4>Output</h4><div class="row"><div class="kn" data-k="gdrive"></div><div class="kn" data-k="gmix"></div><div class="kn" data-k="out"></div></div><div class="row2"><button class="btn" id="bauto" data-tip="Same level: every range stays as loud as it was, so you hear the colour and not the volume. Off: more drive gets louder. Shortcut A.">Same level</button><button class="btn" id="bbyp" data-tip="Bypass: compare with the untouched sound. Shortcut B.">Bypass</button></div></div>
     </div>
@@ -26,6 +26,7 @@
    <div id="meters" class="card"><canvas id="mcv"></canvas></div>
   </main>
  </div>
+ <div id="pop"></div>
  <div class="cheek r" data-tip="Wood cheek. Double click to reset the window to 100%."></div>
 </div></div>
 <div id="rig"><b>Preview rig</b><span>(not part of the plugin)</span><button class="btn" id="play" data-tip="Start or stop the test sound. Shortcut Space.">&#9654; Play</button><select class="sel" id="src"></select><label class="btn" style="display:inline-flex;align-items:center">Load file<input type="file" id="file" accept="audio/*" hidden></label><span id="rigmsg" style="color:#6CC9F5"></span></div>
