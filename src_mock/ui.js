@@ -17,7 +17,7 @@ function loadPreset(k){const u=k[0]==='u',n=k.slice(2);cur=n;take(u?USER[n]:FACT
 let ac=null,send=()=>{},playing=false,anI=null,anO=null;function push(){send({t:'x',x:P.x.slice()});send({t:'bands',b:P.bands.map(b=>({...b}))});send({t:'g',g:{...P.g}});send({t:'solo',i:solo});dirty=1;}
 @@AUDIO@@
 @@GEN@@
-function setSource(n){if(!ac)return;const s=n==='file'&&cache.file?cache.file:gen(n,ac.sampleRate);send({t:'src',L:s.L.slice(),R:s.R.slice()});}
+fillLoops($('#src'));$('#src').value=typeof MY_FIRST==='undefined'?'dnb':'my:'+MY_FIRST;
 const mt={v:[-90,-90,-90,-90],pk:[-90,-90],clip:[0,0],heat:[],lv:[],drv:[],lfo:0};let lastEng=0;function onEng(d){if(d.t!=='m')return;lastEng=performance.now();for(let i=0;i<4;i++){const v=20*Math.log10(d.pk[i]+1e-9);mt.v[i]=Math.max(v,mt.v[i]-1.2);const s=i>>1;mt.pk[s]=Math.max(mt.pk[s],v);if(v>0)mt.clip[s]=1;}mt.heat=d.heat.map((h,i)=>{const o=mt.heat[i]||0;return h>o?h:o*.9+h*.1;});mt.lv=d.lv;mt.drv=d.drv;mt.lfo=d.lfo;}
 const toN=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min),fromN=(d,n)=>{n=clamp(n,0,1);return d.log?d.min*Math.pow(d.max/d.min,n):d.min+n*(d.max-d.min);};const GL={gdrive:'drive',gmix:'mix',out:'out'};const getV=id=>GL[id]?P.g[GL[id]]:cur_()[id];function setV(id,v){const d=PD[id];v=clamp(v,d.min,d.max);if(GL[id])P.g[GL[id]]=v;else cur_()[id]=v;push();drawKnob(id);later();}
 @@KNOBS@@
