@@ -16,7 +16,7 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (132.7s)
+-- Configuring done (146.0s)
 -- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -42,7 +42,7 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (2.1s)
+  -- Configuring done (2.3s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/HotPaws/HotPaws/build/vst3_helpers/HotPaws
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
