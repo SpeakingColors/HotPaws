@@ -2,12 +2,11 @@
 
 # Hot Paws Saturator
 
-A multiband saturator: up to six ranges, each with its own style of heat. Free and open source, by Studio 87. For Linux, Windows and macOS. No AI.
+A multiband saturator: up to six ranges, each with its own style of heat. Free and open source, by Studio 87. For Linux, Windows and macOS (VST3 and standalone app). No AI.
 
-<p align="center"><img src="docs/screenshot.png" width="900" alt="Hot Paws Saturator window"><br><sub>The playable mockup, with the real sound engine inside.</sub></p>
+<p align="center"><img src="docs/screenshot.png" width="900" alt="Hot Paws Saturator window"><br><sub>The real plugin window.</sub></p>
 
-## Status
-Design approved, the plugin is being built from it. The mockup in `docs/mockup/index.html` runs the real engine in your browser: download the repo, open that file, press Play and drag.
+**[Download the latest release](https://github.com/SpeakingColors/HotPaws/releases)**. [Manual (PDF)](docs/HotPaws-manual.pdf)
 
 ## What it does
 - Up to six ranges with movable borders that add up exactly when nothing is driven.
@@ -17,8 +16,11 @@ Design approved, the plugin is being built from it. The mockup in `docs/mockup/i
 - Same level keeps every range as loud as it was, so you judge the colour and not the volume.
 - Flames show how much is really happening in each range.
 
-## Test
-`node src_mock/test.js` measures the engine: the split, unwanted tones, loudness, feedback and wild settings.
+## Install
+One zip for all systems. Linux: open the `linux` folder and double click `HotPaws-Setup`. Windows: run the `.exe`. macOS: open the `.pkg`. Details, removing and the "unknown publisher" warning: `INSTALL.txt`. Works offline.
+
+## Build
+`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build` (JUCE is fetched by CMake). Playable mockup with the same engine: `docs/mockup/index.html`. `engine_test` measures the split, unwanted tones, clicks and wild settings, and checks that the plugin and the mockup sound the same.
 
 ## Privacy and licence
 No telemetry, no network, no data collected. AGPL-3.0-or-later; the logo is not included, see LOGO.txt. Fonts: Barlow Condensed and JetBrains Mono (OFL).

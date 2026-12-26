@@ -1,0 +1,63 @@
+# What it is
+
+Hot Paws Saturator adds heat to your sound. It can split it into up to six frequency ranges, and every range gets its own style and amount of saturation.
+
+It is free and open source, made by Studio 87. It collects nothing and works fully offline. There is no AI in it.
+
+# Quick start
+
+- Start with a preset that fits, for example Rave Lead, Hardstyle Kick or Bass Growl, and play.
+- Drag a dot up: that range gets hotter. The flames show how much is really happening.
+- Double click the display to split it into ranges. Drag a border to move it, double click a border to join two ranges.
+- Keep Same level on to judge the colour and not the volume. Press Bypass to compare.
+
+# Styles
+
+- Tape is soft and round, for anything. Tube is warm with even harmonics. Hot Tube is lopsided and breaks up early on one side. Iron is slow and thick, like a transformer.
+- Crunch has a hard edge, for kicks and rave leads. Fuzz is broken and gritty.
+- Fold and Mirror fold the wave back on itself: bright and synthetic.
+- Octave adds the note one octave up. Crush sounds like an old sampler, with fewer bits and a lower rate.
+
+# Heat
+
+- Drive: how hot the range gets. At 0 the range is clean.
+- Mix: dry and hot sound of the range, blended. Both stay in time, so nothing gets hollow.
+- Level: level of the range after the heat. On, Solo and Mute work on the chosen range.
+- The curve shows how the sound is bent: in from left to right, out from bottom to top. The dots follow your sound.
+
+# Character
+
+- Tone makes the range darker or brighter after the heat.
+- Dynamics to the left (Even) makes a range thick and steady. To the right (Jump) it gets more punch and more space.
+- Width: 0 is mono, good for bass. 100 is as it was, 200 is twice as wide.
+- Feedback feeds the hot sound back in, so it starts to ring and growl at the tone next to it. Tune that to a note of your track. Turn it up slowly: up high it sings by itself.
+
+# Movement
+
+Beat moves the drive with a wave in time with your song. The numbers are its length in beats, and Round, Down, Up and Gate are its shape; both are shared by all ranges. Level makes louder parts hotter. Amount sets how far the drive is pushed, up or down.
+
+# Output
+
+- All drive turns the drive of every range up or down together. Mix blends the whole plugin with the clean sound. Out is the output level.
+- Same level keeps every range as loud as it was. Off, more drive also gets louder.
+
+# The display
+
+Mint is the sound going in, sky is the sound coming out, with the scale on the right. The scale on the left is the drive. Freeze holds the spectrum.
+
+# Good to know
+
+- The delay is 24 samples (half a millisecond at 48 kHz). Your DAW moves the other tracks to match.
+- With one range and Drive at 0, or on Bypass, the sound comes out untouched. With more ranges the split turns the phase a little, as in every crossover without long delay; the level stays the same.
+- Same level is measured slowly, so it does not flatten the punch. At very high drive the result can still be up to 2.5 dB quieter.
+- Measured: with a 7 kHz tone at 60 % drive the unwanted tones stay 60 to 110 dB under it, depending on the style. Crush is meant to be dirty.
+- Six ranges use about 10 % of one processor core.
+
+# Keys
+
+- A Same level, B Bypass, F Freeze, Delete joins ranges, Ctrl Z undo, Ctrl Shift Z redo.
+- Shift drag for fine steps, double click a knob for its default, the mouse wheel on a range changes its Mix, Alt click a dot turns its heat off.
+
+# Presets
+
+Factory presets are starting points. Save makes your own copy. Your presets are small files in the folder Studio 87/Hot Paws Saturator/presets of your settings folder. The version number is at the top, next to the name.

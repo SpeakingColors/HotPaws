@@ -1,4 +1,8 @@
 # Roadmap
 
-1. Mockup v1: approved.
-2. C++ engine with the same tests, plugin window from the mockup, installers.
+Done: mockup, engine, plugin window, installers for Linux, Windows and macOS.
+
+Open:
+- Outside key input (sidechain) for the movement.
+- Drawn movement shapes.
+- Linear phase split.
