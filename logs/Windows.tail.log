@@ -16,7 +16,7 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (146.0s)
+-- Configuring done (118.7s)
 -- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -29,8 +29,8 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
-  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
   Generating HotPaws_artefacts/JuceLibraryCode/HotPaws_resources.rc
+  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
   Building VST3 manifest helper for HotPaws
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
@@ -42,7 +42,7 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (2.3s)
+  -- Configuring done (1.8s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/HotPaws/HotPaws/build/vst3_helpers/HotPaws
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -83,6 +83,18 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   Views.cpp
   Editor.cpp
   juce_audio_processors.cpp
+D:\a\HotPaws\HotPaws\src\Editor.cpp(21,178): warning C4458: declaration of 'at' hides class member [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
+      D:\a\HotPaws\HotPaws\src\kit\Shell.h(69,51):
+      see declaration of 'kit::Shell::at'
+  
+D:\a\HotPaws\HotPaws\src\Editor.cpp(56,270): warning C4458: declaration of 'at' hides class member [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
+      D:\a\HotPaws\HotPaws\src\kit\Shell.h(69,51):
+      see declaration of 'kit::Shell::at'
+  
+D:\a\HotPaws\HotPaws\src\Editor.cpp(69,58): warning C4458: declaration of 'at' hides class member [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
+      D:\a\HotPaws\HotPaws\src\kit\Shell.h(69,51):
+      see declaration of 'kit::Shell::at'
+  
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
@@ -167,7 +179,6 @@ D:\a\HotPaws\HotPaws\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basic
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   engine_test.cpp
-  window_test.cpp
   juce_audio_plugin_client_AAX.cpp
   juce_audio_plugin_client_AAX_utils.cpp
   juce_audio_plugin_client_ARA.cpp
@@ -176,8 +187,13 @@ D:\a\HotPaws\HotPaws\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basic
   juce_audio_plugin_client_Unity.cpp
   juce_audio_plugin_client_VST2.cpp
   juce_audio_plugin_client_VST3.cpp
+  window_test.cpp
   engine_test.vcxproj -> D:\a\HotPaws\HotPaws\build\Release\engine_test.exe
+D:\a\HotPaws\HotPaws\tests\window_test.cpp(31,324): warning C4458: declaration of 't' hides class member [D:\a\HotPaws\HotPaws\build\window_test.vcxproj]
+      D:\a\HotPaws\HotPaws\tests\window_test.cpp(10,102):
+      see declaration of 'Run::t'
+  
   HotPaws_Standalone.vcxproj -> D:\a\HotPaws\HotPaws\build\HotPaws_artefacts\Release\Standalone\Hot Paws Saturator.exe
   window_test.vcxproj -> D:\a\HotPaws\HotPaws\build\window_test_artefacts\Release\window_test.exe
-  wrote D:/a/HotPaws/HotPaws/build/parity.bin 27
+  wrote D:/a/HotPaws/HotPaws/build/parity.bin 74
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
