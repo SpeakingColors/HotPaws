@@ -1,119 +1,73 @@
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In lambda function:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:27:277: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
-   27 |         if (prod.history) { for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
-      |                                                                                                                                                                                                                                                                                     ^
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:22:39: note: shadowed declaration is here
-   22 |         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
-      |                                       ^
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |             ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |                                                                                                                       ^~~~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |         ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |                                                                                                          ^~~~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |             ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |                                                                                                                       ^~~~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |         ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |                                                                                                          ^~~~~
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘void Feed::tick(double)’:
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:33:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   33 |     if (frozen) return; if (live) { spectrum(l.in, now, sI, in, k); spectrum(l.out, now, sO, out, k); } else for (auto* r : { &in, &out }) for (auto& v : *r) v = juce::jmax(-120., v - 1.1 * k);
-      |     ^~
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:33:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   33 |     if (frozen) return; if (live) { spectrum(l.in, now, sI, in, k); spectrum(l.out, now, sO, out, k); } else for (auto* r : { &in, &out }) for (auto& v : *r) v = juce::jmax(-120., v - 1.1 * k);
-      |                         ^~
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘void Display::flames(juce::Graphics&, int, float, float, float)’:
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:41:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   41 |     if (h < .02f) return; const float w = x1 - x0, pb = PB(), H = (pb - PT) * .82f * std::pow(h, .75f), t = (float) std::fmod(feed.phase, 1000.); const int n = juce::jmax(3, juce::roundToInt(w / 34)); static const float ks[] { 1, .72f, .42f }; static const juce::uint32 bottom[] { 0x57FF1383, 0x80FF9000, 0xB3FFE15A }, top[] { 0x00FF1383, 0x05FF5000, 0x0DFFA000 };
-      |     ^~
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:41:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   41 |     if (h < .02f) return; const float w = x1 - x0, pb = PB(), H = (pb - PT) * .82f * std::pow(h, .75f), t = (float) std::fmod(feed.phase, 1000.); const int n = juce::jmax(3, juce::roundToInt(w / 34)); static const float ks[] { 1, .72f, .42f }; static const juce::uint32 bottom[] { 0x57FF1383, 0x80FF9000, 0xB3FFE15A }, top[] { 0x00FF1383, 0x05FF5000, 0x0DFFA000 };
-      |                           ^~~~~
+      |                                                                                                                                       ~~~~~~~~~~~~~~~~~^~
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:69:51: note: shadowed declaration is here
+   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
+      |                                                   ^~
 /home/runner/work/HotPaws/HotPaws/src/Editor.cpp: In member function ‘void HotBody::put(const juce::String&, float)’:
 /home/runner/work/HotPaws/HotPaws/src/Editor.cpp:29:119: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
    29 | void HotBody::put(const String& id, float v) { auto& a = q(id); const float to = a.convertTo0to1(v); if (a.getValue() == to) return; a.beginChangeGesture(); a.setValueNotifyingHost(to); a.endChangeGesture(); }
       |                                                                                                          ~~~~~~~~~~~~~^~~~~
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp: In member function ‘int HotBody::stepStyle(int)’:
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:56:270: warning: declaration of ‘at’ shadows a member of ‘HotBody’ [-Wshadow]
+   56 |     static const std::vector<int> order = [] { std::vector<int> o; for (int t = 0; t < hot::kTypeCount; ++t) for (int k = 0; k < hot::kStyles; ++k) if (hot::kStyle[k].type == t) o.push_back(k); return o; }(); const int now = juce::roundToInt(get(par::id(sel, "sty"))), at = (int) (std::find(order.begin(), order.end(), now) - order.begin()), to = juce::jlimit(0, (int) order.size() - 1, at + d);
+      |                                                                                                                                                                                                                                                                              ^~
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:69:51: note: shadowed declaration is here
+   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
+      |                                                   ^~
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:58:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   58 |     if (k != now) setStyle(k); int n = 0; for (int i = 0; i < k; ++i) n += hot::kStyle[i].type == hot::kStyle[k].type; return n;
+      |     ^~
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:58:32: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   58 |     if (k != now) setStyle(k); int n = 0; for (int i = 0; i < k; ++i) n += hot::kStyle[i].type == hot::kStyle[k].type; return n;
+      |                                ^~~
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘void Feed::tick(double)’:
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:28:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   28 |     if (frozen) return; if (live) { spectrum(l.in, now, sI, in, k); spectrum(l.out, now, sO, out, k); } else for (auto* r : { &in, &out }) for (auto& v : *r) v = juce::jmax(-120., v - 1.1 * k);
+      |     ^~
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:28:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   28 |     if (frozen) return; if (live) { spectrum(l.in, now, sI, in, k); spectrum(l.out, now, sO, out, k); } else for (auto* r : { &in, &out }) for (auto& v : *r) v = juce::jmax(-120., v - 1.1 * k);
+      |                         ^~
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘void Display::flames(juce::Graphics&, int, float, float, float)’:
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:36:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   36 |     if (h < .02f) return; const float w = x1 - x0, pb = PB(), H = (pb - PT) * .82f * std::pow(h, .75f), t = (float) std::fmod(feed.phase, 1000.); const int n = juce::jmax(3, juce::roundToInt(w / 34)); static const float ks[] { 1, .72f, .42f }; static const juce::uint32 bottom[] { 0x57FF1383, 0x80FF9000, 0xB3FFE15A }, top[] { 0x00FF1383, 0x05FF5000, 0x0DFFA000 };
+      |     ^~
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:36:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   36 |     if (h < .02f) return; const float w = x1 - x0, pb = PB(), H = (pb - PT) * .82f * std::pow(h, .75f), t = (float) std::fmod(feed.phase, 1000.); const int n = juce::jmax(3, juce::roundToInt(w / 34)); static const float ks[] { 1, .72f, .42f }; static const juce::uint32 bottom[] { 0x57FF1383, 0x80FF9000, 0xB3FFE15A }, top[] { 0x00FF1383, 0x05FF5000, 0x0DFFA000 };
+      |                           ^~~~~
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp: In member function ‘void HotBody::bandMenu(int, double, juce::Point<int>)’:
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:69:58: warning: declaration of ‘at’ shadows a member of ‘HotBody’ [-Wshadow]
+   69 | void HotBody::bandMenu(int i, double f, juce::Point<int> at)
+      |                                         ~~~~~~~~~~~~~~~~~^~
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:69:51: note: shadowed declaration is here
+   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
+      |                                                   ^~
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘void Display::put(const juce::String&, double)’:
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:77:211: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   77 | void Display::put(const String& id, double v) { auto* a = feed.p.apvts.getParameter(id); if (! open.contains(id)) { open.add(id); a->beginChangeGesture(); } const float to = a->convertTo0to1((float) v); if (to != a->getValue()) a->setValueNotifyingHost(to); }
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:72:211: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   72 | void Display::put(const String& id, double v) { auto* a = feed.p.apvts.getParameter(id); if (! open.contains(id)) { open.add(id); a->beginChangeGesture(); } const float to = a->convertTo0to1((float) v); if (to != a->getValue()) a->setValueNotifyingHost(to); }
       |                                                                                                                                                                                                                ~~~^~~~~~~~~~~~~~~~
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘virtual void Display::mouseDown(const juce::MouseEvent&)’:
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:81:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   81 |     if (! e.mods.isLeftButtonDown() || e.mods.isPopupMenu()) return; const auto h = hit(e.position); last = e.position; if (h.x >= 0) { dragX = h.x; return; } const int i = h.dot >= 0 ? h.dot : rangeAt(e.position.x); if (e.mods.isAltDown() && h.dot >= 0) { if (onSwitch) onSwitch(i); return; } if (onSelect) onSelect(i); dragDot = i; held = feed.p.params().b[(size_t) i].drive;
-      |     ^~
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:81:70: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   81 |     if (! e.mods.isLeftButtonDown() || e.mods.isPopupMenu()) return; const auto h = hit(e.position); last = e.position; if (h.x >= 0) { dragX = h.x; return; } const int i = h.dot >= 0 ? h.dot : rangeAt(e.position.x); if (e.mods.isAltDown() && h.dot >= 0) { if (onSwitch) onSwitch(i); return; } if (onSelect) onSelect(i); dragDot = i; held = feed.p.params().b[(size_t) i].drive;
-      |                                                                      ^~~~~
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘virtual void Display::mouseDrag(const juce::MouseEvent&)’:
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:85:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   85 |     if (e.position == last) return; const auto q = feed.p.params(); if (dragX >= 0 && dragX < q.n - 1) { const int i = dragX; const double a = i ? q.x[(size_t) i - 1] * 1.3 : 30, b = i < q.n - 2 ? q.x[(size_t) i + 1] / 1.3 : 16000; put(par::xid(i), jlimit(a, juce::jmax(a, b), Fx(e.position.x))); } else if (dragDot >= 0) { held -= (e.position.y - last.y) / unit() * (e.mods.isShiftDown() ? .2f : 1.f); put(par::id(dragDot, "drive"), jlimit(0., 100., held)); } last = e.position;
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:80:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   80 |     if (e.position == last) return; const auto q = feed.p.params(); if (dragX >= 0 && dragX < q.n - 1) { const int i = dragX; const double a = i ? q.x[(size_t) i - 1] * 1.12 : 30, b = i < q.n - 2 ? q.x[(size_t) i + 1] / 1.12 : 16000; put(par::xid(i), jlimit(a, juce::jmax(a, b), Fx(e.position.x))); } else if (dragDot >= 0) { held -= (e.position.y - last.y) / unit() * (e.mods.isShiftDown() ? .2f : 1.f); put(par::id(dragDot, "drive"), jlimit(0., 100., held)); } last = e.position;
       |     ^~
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:85:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   85 |     if (e.position == last) return; const auto q = feed.p.params(); if (dragX >= 0 && dragX < q.n - 1) { const int i = dragX; const double a = i ? q.x[(size_t) i - 1] * 1.3 : 30, b = i < q.n - 2 ? q.x[(size_t) i + 1] / 1.3 : 16000; put(par::xid(i), jlimit(a, juce::jmax(a, b), Fx(e.position.x))); } else if (dragDot >= 0) { held -= (e.position.y - last.y) / unit() * (e.mods.isShiftDown() ? .2f : 1.f); put(par::id(dragDot, "drive"), jlimit(0., 100., held)); } last = e.position;
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:80:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   80 |     if (e.position == last) return; const auto q = feed.p.params(); if (dragX >= 0 && dragX < q.n - 1) { const int i = dragX; const double a = i ? q.x[(size_t) i - 1] * 1.12 : 30, b = i < q.n - 2 ? q.x[(size_t) i + 1] / 1.12 : 16000; put(par::xid(i), jlimit(a, juce::jmax(a, b), Fx(e.position.x))); } else if (dragDot >= 0) { held -= (e.position.y - last.y) / unit() * (e.mods.isShiftDown() ? .2f : 1.f); put(par::id(dragDot, "drive"), jlimit(0., 100., held)); } last = e.position;
       |                                     ^~~~~
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘virtual void Display::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
-/home/runner/work/HotPaws/HotPaws/src/Views.cpp:90:106: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   90 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { if (w.deltaY == 0 || dragging()) return; const int i = rangeAt(e.position.x); if (i != sel && onSelect) onSelect(i); put(par::id(i, "mix"), jlimit(0., 100., feed.p.params().b[(size_t) i].mix + (w.deltaY > 0 ? 1 : -1) * (e.mods.isShiftDown() ? 1 : 4))); letGo(); }
+/home/runner/work/HotPaws/HotPaws/src/Views.cpp:85:106: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   85 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { if (w.deltaY == 0 || dragging()) return; const int i = rangeAt(e.position.x); if (i != sel && onSelect) onSelect(i); put(par::id(i, "mix"), jlimit(0., 100., feed.p.params().b[(size_t) i].mix + (w.deltaY > 0 ? 1 : -1) * (e.mods.isShiftDown() ? 1 : 4))); letGo(); }
       |                                                                                                 ~~~~~~~~~^~~~
 /home/runner/work/HotPaws/HotPaws/src/Editor.cpp: In member function ‘virtual void HotBody::timerCallback()’:
-/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:61:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   61 |     if (++tick % 6 == 0 && ! disp->dragging()) watch(); refreshName();
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:92:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   92 |     if (++tick % 6 == 0 && ! disp->dragging()) watch(); refreshName();
       |     ^~
-/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:61:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   61 |     if (++tick % 6 == 0 && ! disp->dragging()) watch(); refreshName();
+/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:92:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   92 |     if (++tick % 6 == 0 && ! disp->dragging()) watch(); refreshName();
       |                                                         ^~~~~~~~~~~
-In file included from /home/runner/work/HotPaws/HotPaws/src/Views.h:5,
-                 from /home/runner/work/HotPaws/HotPaws/src/Editor.h:2,
-                 from /home/runner/work/HotPaws/HotPaws/src/Processor.cpp:2:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:25:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |         ^~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:25:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |                                                                                                                ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In lambda function:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:27:277: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
-   27 |         if (prod.history) { for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
-      |                                                                                                                                                                                                                                                                                     ^
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:22:39: note: shadowed declaration is here
-   22 |         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
-      |                                       ^
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |             ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |                                                                                                                       ^~~~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |         ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |                                                                                                          ^~~~~
 /home/runner/work/HotPaws/HotPaws/src/Processor.cpp: In static member function ‘static juce::AudioProcessorValueTreeState::ParameterLayout HotProcessor::layout()’:
 /home/runner/work/HotPaws/HotPaws/src/Processor.cpp:11:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Same level", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Ranges", 1, hot::kMax, 1));
+   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Auto gain", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Bands", 1, hot::kMax, 1));
       |     ^~~
 /home/runner/work/HotPaws/HotPaws/src/Processor.cpp:11:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Same level", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Ranges", 1, hot::kMax, 1));
+   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Auto gain", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Bands", 1, hot::kMax, 1));
       |                                                                ^
 /home/runner/work/HotPaws/HotPaws/src/Processor.cpp:16:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
    16 |         for (auto& d : par::range()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
@@ -122,15 +76,14 @@ In file included from /home/runner/work/HotPaws/HotPaws/src/Views.h:5,
    16 |         for (auto& d : par::range()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
       |                                                                                         ^
 /home/runner/work/HotPaws/HotPaws/src/Processor.cpp: In member function ‘void HotProcessor::run(juce::AudioBuffer<float>&, bool)’:
-/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:53:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   53 |     if (auto* h = getPlayHead()) if (const auto pos = h->getPosition()) { if (const auto t = pos->getBpm()) if (*t > 1) bpm = *t; if (pos->getIsPlaying()) if (const auto q = pos->getPpqPosition()) p.beat = juce::jmax(0., *q); } p.bpm = bpm; engine.set(p);
+/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:58:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   58 |     if (auto* h = getPlayHead()) if (const auto pos = h->getPosition()) { if (const auto t = pos->getBpm()) if (*t > 1) bpm = *t; if (pos->getIsPlaying()) if (const auto q = pos->getPpqPosition()) p.beat = juce::jmax(0., *q); } p.bpm = bpm; engine.set(p);
       |     ^~
-/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:53:229: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   53 |     if (auto* h = getPlayHead()) if (const auto pos = h->getPosition()) { if (const auto t = pos->getBpm()) if (*t > 1) bpm = *t; if (pos->getIsPlaying()) if (const auto q = pos->getPpqPosition()) p.beat = juce::jmax(0., *q); } p.bpm = bpm; engine.set(p);
+/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:58:229: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   58 |     if (auto* h = getPlayHead()) if (const auto pos = h->getPosition()) { if (const auto t = pos->getBpm()) if (*t > 1) bpm = *t; if (pos->getIsPlaying()) if (const auto q = pos->getPpqPosition()) p.beat = juce::jmax(0., *q); } p.bpm = bpm; engine.set(p);
       |                                                                                                                                                                                                                                     ^
 [ 42%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
 [ 43%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
-[ 45%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
 In file included from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:108,
                  from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/modules/juce_core/juce_core.h:215,
                  from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67,
@@ -142,6 +95,7 @@ In file included from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/mod
 /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: note: in expansion of macro ‘JUCE_COMPILER_WARNING’
    61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
       |  ^~~~~~~~~~~~~~~~~~~~~
+[ 45%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
 [ 46%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
 [ 47%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
 [ 49%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
@@ -162,50 +116,62 @@ In file included from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/mod
 [ 70%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
 [ 71%] Linking CXX static library "HotPaws_artefacts/Release/libHot Paws Saturator_SharedCode.a"
 [ 71%] Built target HotPaws
-[ 73%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 74%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 76%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 73%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 74%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
 [ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 77%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
 <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
 <command-line>: note: this is the location of the previous definition
-[ 80%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 80%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 81%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 83%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 84%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 85%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 87%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 88%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 90%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 91%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
-[ 92%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
-[ 94%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 78%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 80%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 81%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 83%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 84%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 85%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 87%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 88%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 90%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 92%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 92%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 94%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
 [ 95%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 In file included from /home/runner/work/HotPaws/HotPaws/src/Params.h:4,
                  from /home/runner/work/HotPaws/HotPaws/src/Processor.h:3,
                  from /home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:3:
 /home/runner/work/HotPaws/HotPaws/src/HotEngine.h: In lambda function:
-/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:59:294: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   59 |         static const Tables t = [] { Tables q; auto i0 = [](double v) { double a = 1, s = 1; for (int k = 1; k < 30; ++k) { s *= (v / 2 / k) * (v / 2 / k); a += s; } return a; }; double sm = 0; for (int i = 0; i < 97; ++i) { const double z = i - 48, u = z / 48, c = .118; q.h[(size_t) i] = (z != 0 ? std::sin(2 * kPi * c * z) / (kPi * z) : 2 * c) * i0(8 * std::sqrt(1 - u * u)) / i0(8); sm += q.h[(size_t) i]; } for (auto& v : q.h) v /= sm; for (size_t a = 0; a < 4; ++a) for (size_t b = 0; b < 25; ++b) q.ph[a * 28 + b] = q.h[b * 4 + a]; return q; }(); return t;
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:62:294: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   62 |         static const Tables t = [] { Tables q; auto i0 = [](double v) { double a = 1, s = 1; for (int k = 1; k < 30; ++k) { s *= (v / 2 / k) * (v / 2 / k); a += s; } return a; }; double sm = 0; for (int i = 0; i < 97; ++i) { const double z = i - 48, u = z / 48, c = .118; q.h[(size_t) i] = (z != 0 ? std::sin(2 * kPi * c * z) / (kPi * z) : 2 * c) * i0(8 * std::sqrt(1 - u * u)) / i0(8); sm += q.h[(size_t) i]; } for (auto& v : q.h) v /= sm; for (size_t a = 0; a < 4; ++a) for (size_t b = 0; b < 25; ++b) q.ph[a * 28 + b] = q.h[b * 4 + a]; return q; }(); return t;
       |                                                                                                                                                                                                                                                                                                    ~~^~~~
 /home/runner/work/HotPaws/HotPaws/src/HotEngine.h: In member function ‘void hot::Engine::block(float*, float*, int)’:
-/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:71:117: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   71 |         Buf now = x; for (int i = 0; i < nx; ++i) { auto& q = xs[(size_t) i]; auto& lo = bands[(size_t) i]; if (q.f != xf[(size_t) i]) coefs(q, xf[(size_t) i]); for (size_t c = 0; c < 2; ++c) { double* z = q.z + c * 8; for (size_t s = 0; s < (size_t) m; ++s) { const double v = now[c][s]; lo[c][s] = bq(q.lp, z + 2, bq(q.lp, z, v)); now[c][s] = bq(q.hp, z + 6, bq(q.hp, z + 4, v)); } for (int j = 0; j < i; ++j) for (size_t s = 0; s < (size_t) m; ++s) { auto& v = bands[(size_t) j][c][s]; v = bq(q.ap, q.az[j] + c * 2, v); } } } bands[(size_t) nx] = now;
-/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:77:192: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   77 |             for (size_t c = 0; c < 2; ++c) { const double d = dl[c][(size_t) dp]; dl[c][(size_t) dp] = x[c][q]; double v = (sum[c][q] + (d - sum[c][q]) * s) * go; v += (d - v) * byp; if (byp == 1) v = d; if (! std::isfinite(v)) { v = 0; for (auto& t : st) t.clear(); } o[c] = (float) v; }
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:76:117: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   76 |         Buf now = x; for (int i = 0; i < nx; ++i) { auto& q = xs[(size_t) i]; auto& lo = bands[(size_t) i]; if (q.f != xf[(size_t) i]) coefs(q, xf[(size_t) i]); for (size_t c = 0; c < 2; ++c) { double* z = q.z + c * 8; for (size_t s = 0; s < (size_t) m; ++s) { const double v = now[c][s]; lo[c][s] = bq(q.lp, z + 2, bq(q.lp, z, v)); now[c][s] = bq(q.hp, z + 6, bq(q.hp, z + 4, v)); } for (int j = 0; j < i; ++j) for (size_t s = 0; s < (size_t) m; ++s) { auto& v = bands[(size_t) j][c][s]; v = bq(q.ap, q.az[j] + c * 2, v); } } } bands[(size_t) nx] = now;
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:82:192: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   82 |             for (size_t c = 0; c < 2; ++c) { const double d = dl[c][(size_t) dp]; dl[c][(size_t) dp] = x[c][q]; double v = (sum[c][q] + (d - sum[c][q]) * s) * go; v += (d - v) * byp; if (byp == 1) v = d; if (! std::isfinite(v)) { v = 0; for (auto& t : st) t.clear(); } o[c] = (float) v; }
       |                                                                                                                                                                                            ~~~~^~~~
 /home/runner/work/HotPaws/HotPaws/src/HotEngine.h: In member function ‘void hot::Engine::range(int, int, bool)’:
-/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:85:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   85 |         if (s.act < 0) s.act = b.sty; if (s.act != b.sty && s.wet < .001) { s.act = b.sty; for (int c = 0; c < 2; ++c) { s.lx[c] = s.zd[c] = 0; s.hc[c] = 0; } s.lfOk = false; s.zm = 0; s.si = s.so = 1e-9; s.rest = .012; }      // a new style: fade its sound out, switch, measure its loudness, fade in
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:90:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   90 |         if (s.act < 0) s.act = b.sty; if (s.act != b.sty && s.wet < .001) { s.act = b.sty; for (int c = 0; c < 2; ++c) { s.lx[c] = s.zd[c] = s.ep[c] = s.eq[c] = s.vl[c] = s.vh[c] = 0; s.hc[c] = 0; } s.lfOk = false; s.zm = 0; s.si = s.so = 1e-9; s.rest = .012; }      // a new style: fade its sound out, switch, measure its loudness, fade in
       |         ^~
-/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:85:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   85 |         if (s.act < 0) s.act = b.sty; if (s.act != b.sty && s.wet < .001) { s.act = b.sty; for (int c = 0; c < 2; ++c) { s.lx[c] = s.zd[c] = 0; s.hc[c] = 0; } s.lfOk = false; s.zm = 0; s.si = s.so = 1e-9; s.rest = .012; }      // a new style: fade its sound out, switch, measure its loudness, fade in
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:90:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   90 |         if (s.act < 0) s.act = b.sty; if (s.act != b.sty && s.wet < .001) { s.act = b.sty; for (int c = 0; c < 2; ++c) { s.lx[c] = s.zd[c] = s.ep[c] = s.eq[c] = s.vl[c] = s.vh[c] = 0; s.hc[c] = 0; } s.lfOk = false; s.zm = 0; s.si = s.so = 1e-9; s.rest = .012; }      // a new style: fade its sound out, switch, measure its loudness, fade in
       |                                       ^~
-/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:88:34: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   88 |         double dg = 0; if (b.dyn != 0 && s.lvl > -70) { dg = std::clamp((s.lvl + 22) * (b.dyn / 100) * (b.dyn < 0 ? .75 : .9), -18., b.dyn < 0 ? 12. : 18.); } s.dgs += (dg - s.dgs) * gl; const double D0 = s.D.from(std::pow(10., s.dgs / 20), 1, m);      // left evens out, right makes it jump
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:93:34: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   93 |         double dg = 0; if (b.dyn != 0 && s.lvl > -70) { dg = std::clamp((s.lvl + 22) * (b.dyn / 100) * (b.dyn < 0 ? .75 : .9), -18., b.dyn < 0 ? 12. : 18.); } s.dgs += (dg - s.dgs) * gl; const double D0 = s.D.from(std::pow(10., s.dgs / 20), 1, m);      // left evens out, right makes it jump
       |                            ~~~~~~^~~~
-/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:105:100: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  105 |                 const double T = T0 + s.T.d * n; s.tz[c] += (r - s.tz[c]) * tf; const double o = T == 1 ? r : s.tz[c] / T + (r - s.tz[c]) * T; R[(s.fp + (unsigned) q) & mask] = o; y[c][(size_t) q] = o * (L0 + s.lev.d * n);
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:97:109: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   97 |         const auto& Q = kStyle[std::clamp(k, 0, kStyles - 1)]; const bool crush = crushed(k), emph = Q.emph != 0, voiced = Q.low != 0 || Q.high != 0; const double ea = Q.emph, ek = std::exp(-2 * kPi * Q.emphHz / sr / 4), lowG = std::pow(10., Q.low * .6 / 20) - 1, highG = std::pow(10., Q.high * .6 / 20) - 1, kl = 1 - std::exp(-2 * kPi * 180 / sr / 4), kh = 1 - std::exp(-2 * kPi * 3500 / sr / 4);      // lifted before and after the bend, and the voice of a tube or pedal
+      |                                                                                                      ~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:97:130: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   97 |         const auto& Q = kStyle[std::clamp(k, 0, kStyles - 1)]; const bool crush = crushed(k), emph = Q.emph != 0, voiced = Q.low != 0 || Q.high != 0; const double ea = Q.emph, ek = std::exp(-2 * kPi * Q.emphHz / sr / 4), lowG = std::pow(10., Q.low * .6 / 20) - 1, highG = std::pow(10., Q.high * .6 / 20) - 1, kl = 1 - std::exp(-2 * kPi * 180 / sr / 4), kh = 1 - std::exp(-2 * kPi * 3500 / sr / 4);      // lifted before and after the bend, and the voice of a tube or pedal
+      |                                                                                                                            ~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:97:145: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   97 |         const auto& Q = kStyle[std::clamp(k, 0, kStyles - 1)]; const bool crush = crushed(k), emph = Q.emph != 0, voiced = Q.low != 0 || Q.high != 0; const double ea = Q.emph, ek = std::exp(-2 * kPi * Q.emphHz / sr / 4), lowG = std::pow(10., Q.low * .6 / 20) - 1, highG = std::pow(10., Q.high * .6 / 20) - 1, kl = 1 - std::exp(-2 * kPi * 180 / sr / 4), kh = 1 - std::exp(-2 * kPi * 3500 / sr / 4);      // lifted before and after the bend, and the voice of a tube or pedal
+      |                                                                                                                                          ~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:98:19: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   98 |         if (s.G.d != 0 && s.rest <= 0)      // Auto gain knows at once what a move of the drive does to the level, so nothing jumps. Surge gives the jump back on purpose, always upwards
+      |             ~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/src/HotEngine.h:117:100: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  117 |                 const double T = T0 + s.T.d * n; s.tz[c] += (r - s.tz[c]) * tf; const double o = T == 1 ? r : s.tz[c] / T + (r - s.tz[c]) * T; R[(s.fp + (unsigned) q) & mask] = o; y[c][(size_t) q] = o * (L0 + s.lev.d * n);
       |                                                                                                  ~~^~~~
 In file included from /home/runner/work/HotPaws/HotPaws/src/Processor.h:4:
 /home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘juce::Font kit::Btn::softFont() const’:
@@ -213,42 +179,50 @@ In file included from /home/runner/work/HotPaws/HotPaws/src/Processor.h:4:
    52 |     juce::Font softFont() const { return fSemi(h == 12 ? 15.f : h, 0); }
       |                                                ~~^~~~~
 /home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘virtual void kit::ValueCtl::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:95:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   95 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:96:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   96 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
       |                                                                                                                                  ~~~~~~~~~^~~~
 /home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘virtual void kit::Dialog::paint(juce::Graphics&)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:237:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-  237 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:238:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  238 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
       |             ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:237:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-  237 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:238:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  238 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
       |                                             ^
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘virtual void kit::Menu::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:279:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  279 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) step(w.deltaY > 0 ? -1 : 1); }
+      |                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘virtual void kit::Pick::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:300:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  300 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0 && isEnabled()) step(w.deltaY > 0 ? -1 : 1); }
+      |                                                                                                   ~~~~~~~~~^~~~
 /home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘virtual void kit::Drop::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:292:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  292 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:317:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  317 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
       |                                                                                                   ~~~~~~~~~^~~~
 /home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘void kit::Presets::load(int)’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:323:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-  323 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:348:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  348 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
       |         ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:323:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-  323 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:348:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  348 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
       |                                   ^~~~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:324:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  324 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:349:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  349 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
       |                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~^~~~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:325:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-  325 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:350:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  350 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
       |         ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:325:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-  325 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:350:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  350 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
       |                                          ^~~~~~~~~~
 /home/runner/work/HotPaws/HotPaws/src/kit/Kit.h: In member function ‘bool kit::Presets::parse(const juce::String&, P&) const’:
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:341:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-  341 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:366:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  366 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
       |         ^~~
-/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:341:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-  341 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+/home/runner/work/HotPaws/HotPaws/src/kit/Kit.h:366:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  366 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
       |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
 In file included from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
@@ -278,9 +252,9 @@ In file included from /home/runner/work/HotPaws/HotPaws/src/Views.h:5,
    25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
       |                                                                                                                ^~
 /home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In lambda function:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:27:277: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
-   27 |         if (prod.history) { for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
-      |                                                                                                                                                                                                                                                                                     ^
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:27:309: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
+   27 |         if (prod.history) { undoB.sign = 4; redoB.sign = 5; for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
+      |                                                                                                                                                                                                                                                                                                                     ^
 /home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:22:39: note: shadowed declaration is here
    22 |         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
       |                                       ^
@@ -312,21 +286,30 @@ In file included from /home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:5:
 /home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:27:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
    27 |         if (s == 5) body.select(1); if (s == 40) { shot("main"); kit::writeTour(*ed, body, out.getChildFile("tour")); p.presets.load(9); body.refresh(); body.select(1); } if (s == 58) shot("beat");
       |                                     ^~
-/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:351: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); click("Hot Tube"); check(get("r2sty") == 2, "style"); click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
-      |                                                                                                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~^~~~
-/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:423: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); click("Hot Tube"); check(get("r2sty") == 2, "style"); click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
-      |                                                                                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~^~~~
-/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:444: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); click("Hot Tube"); check(get("r2sty") == 2, "style"); click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
-      |                                                                                                                                                                                                                                                                                                                                                                                                                                               ~~~~~~~~~~~~~^~~~
-/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:37:355: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   37 |             for (int i : { 1, 3, 4 }) { p.presets.load(i); set("r1dyn", 0); set("r2dyn", 0); play(5); const double same = rms(res) - rms(in); check(std::abs(same) < 2, "Same level, " + p.presets.current() + ": " + String(same, 2) + " dB"); } body.refresh(); click("Solo"); play(.5); shot("solo"); click("Solo"); click("Bypass"); play(1.5); check(wrong() == 0, "Bypass is the untouched sound, 24 samples later"); click("Bypass"); p.presets.load(0); play(4); check(wrong() < 1e-6f, "Init is the untouched sound (off by " + String(juce::Decibels::gainToDecibels(wrong()), 0) + " dB)");
-      |                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~^~~~
-[ 97%] Linking CXX executable "HotPaws_artefacts/Release/Standalone/Hot Paws Saturator"
-[ 97%] Built target HotPaws_Standalone
-[ 98%] Linking CXX executable window_test_artefacts/Release/window_test
+/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:324: warning: declaration of ‘t’ shadows a member of ‘Run’ [-Wshadow]
+   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); for (auto* t : { "Type", "Style" }) { auto* k = dynamic_cast<kit::Pick*>(find(ed.get(), t)); check(k != nullptr, String("menu ") + t); if (k) { if (String(t) == "Type") { k->step(1); check(get("r2sty") == 1, "the next type is Tube"); } else { k->step(1); check(get("r2sty") == 2, "the next style is Hot Tube"); } } } click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
+      |                                                                                                                                                                                                                                                                                                                                    ^
+/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:10:102: note: shadowed declaration is here
+   10 |     HotProcessor p; std::unique_ptr<HotEditor> ed; juce::File out; float scale; int step = 0; size_t t = 0; std::vector<float> L, R, in, res;
+      |                                                                                                      ^
+/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:515: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); for (auto* t : { "Type", "Style" }) { auto* k = dynamic_cast<kit::Pick*>(find(ed.get(), t)); check(k != nullptr, String("menu ") + t); if (k) { if (String(t) == "Type") { k->step(1); check(get("r2sty") == 1, "the next type is Tube"); } else { k->step(1); check(get("r2sty") == 2, "the next style is Hot Tube"); } } } click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:587: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); for (auto* t : { "Type", "Style" }) { auto* k = dynamic_cast<kit::Pick*>(find(ed.get(), t)); check(k != nullptr, String("menu ") + t); if (k) { if (String(t) == "Type") { k->step(1); check(get("r2sty") == 1, "the next type is Tube"); } else { k->step(1); check(get("r2sty") == 2, "the next style is Hot Tube"); } } } click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:686: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); for (auto* t : { "Type", "Style" }) { auto* k = dynamic_cast<kit::Pick*>(find(ed.get(), t)); check(k != nullptr, String("menu ") + t); if (k) { if (String(t) == "Type") { k->step(1); check(get("r2sty") == 1, "the next type is Tube"); } else { k->step(1); check(get("r2sty") == 2, "the next style is Hot Tube"); } } } click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:31:707: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   31 |             drag(d.dotAt(1), { 0, -100 }); check(get("r2drive") > 25 && get("r1drive") < 1, "dragging the dot: drive " + String(juce::roundToInt(get("r2drive")))); drag(d.borderAt(0), { 100, 0 }); check(get("x1") > x * 1.5f, "dragging the border to " + String(juce::roundToInt(get("x1"))) + " Hz"); body.mark(); for (auto* t : { "Type", "Style" }) { auto* k = dynamic_cast<kit::Pick*>(find(ed.get(), t)); check(k != nullptr, String("menu ") + t); if (k) { if (String(t) == "Type") { k->step(1); check(get("r2sty") == 1, "the next type is Tube"); } else { k->step(1); check(get("r2sty") == 2, "the next style is Hot Tube"); } } } click("Split"); check(body.count() == 3 && get("r3sty") == 2 && get("r2sty") == 2, "Split copies the range"); body.mark(); click("Undo"); check(body.count() == 2, "undo joins them again"); click("Redo"); check(body.count() == 3, "redo");
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:37:354: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   37 |             for (int i : { 1, 3, 4 }) { p.presets.load(i); set("r1dyn", 0); set("r2dyn", 0); play(5); const double same = rms(res) - rms(in); check(std::abs(same) < 2, "Auto gain, " + p.presets.current() + ": " + String(same, 2) + " dB"); } body.refresh(); click("Solo"); play(.5); shot("solo"); click("Solo"); click("Bypass"); play(1.5); check(wrong() == 0, "Bypass is the untouched sound, 24 samples later"); click("Bypass"); p.presets.load(0); play(4); check(wrong() < 1e-6f, "Init is the untouched sound (off by " + String(juce::Decibels::gainToDecibels(wrong()), 0) + " dB)");
+      |                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~^~~~
+[ 97%] Linking CXX executable window_test_artefacts/Release/window_test
+[ 98%] Linking CXX executable "HotPaws_artefacts/Release/Standalone/Hot Paws Saturator"
+[ 98%] Built target HotPaws_Standalone
 [ 98%] Built target window_test
 [100%] Linking CXX shared module "HotPaws_artefacts/Release/VST3/Hot Paws Saturator.vst3/Contents/x86_64-linux/Hot Paws Saturator.so"
 removing moduleinfo.json
@@ -336,11 +319,13 @@ ok:   delay reported to the host: 24 samples
 ok:   starts with one range
 ok:   preset loads three ranges
 ok:   Init has one range
-ok:   double click splits at 435 Hz
+ok:   double click splits at 302 Hz
 ok:   dragging the dot: drive 33
-ok:   dragging the border to 848 Hz
-ok:   button Hot Tube
-ok:   style
+ok:   dragging the border to 543 Hz
+ok:   menu Type
+ok:   the next type is Tube
+ok:   menu Style
+ok:   the next style is Hot Tube
 ok:   button Split
 ok:   Split copies the range
 ok:   button Undo
@@ -356,7 +341,15 @@ ok:   button A/B
 ok:   A/B goes to the other side
 ok:   button A/B
 ok:   and back
-ok:   six ranges at most
+ok:   button 12 bands
+ok:   twelve bands
+ok:   button 5 bands
+ok:   five bands
+ok:   button 1 band
+ok:   one band
+ok:   button 8 bands
+ok:   eight bands
+ok:   button 12 bands
 ok:   button Guide
 ok:   button Close
 ok:   button About & Support
@@ -364,9 +357,9 @@ ok:   button Close
 ok:   button Settings
 ok:   button Close
 ok:   button Preset list
-ok:   Same level, Warm Tape: 0.13 dB
-ok:   Same level, Rave Lead: 0.29 dB
-ok:   Same level, Hardstyle Kick: -0.47 dB
+ok:   Auto gain, Warm Tape: 0.13 dB
+ok:   Auto gain, Rave Lead: 0.29 dB
+ok:   Auto gain, Hardstyle Kick: -0.47 dB
 ok:   button Solo
 ok:   button Solo
 ok:   button Bypass
@@ -389,12 +382,19 @@ ok:   preset Pump Heat
 ok:   preset Old Sampler
 ok:   preset Octave Sparkle
 ok:   preset Ring Monster
+ok:   preset Surgeon
+ok:   preset Eight Fires
+ok:   preset Surge Pump
+ok:   preset Cat Tubes
+ok:   preset Loud and Clean
+ok:   preset Hardcore Stab
+ok:   preset Wide Top Tape
 ok:   a change shows as changed
 ok:   own preset saved
 ok:   a saved project comes back the same
 ok:   import takes good text and refuses bad
-info: the display takes 6.53635 ms
-info: the maths for it 0.3176 ms
-info: one full picture takes 17.1178 ms
+info: the display takes 7.87995 ms
+info: the maths for it 0.3977 ms
+info: one full picture takes 22.756 ms
 ok:   closing the window ends Solo
 all passed
