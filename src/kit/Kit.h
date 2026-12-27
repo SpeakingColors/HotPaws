@@ -295,7 +295,7 @@ class Pick : public Btn
 public:
     Pick(Ui& u, juce::Component& windowIn, const String& title, const String& tip, bool withArrows) : Btn(u, title, tip), window(windowIn), arrows(withArrows) { setWantsKeyboardFocus(true); h = 15; onClick = [this] { showList(); }; }
     std::function<void(Menu&)> fill; std::function<int(int)> step;      // step: -1 or 1, answers which item of the list is on now
-    void showList() { auto* m = new Menu(ui); fill(*m); m->onStep = step; m->open(window, window.getLocalArea(this, getLocalBounds()), 118); }
+    void showList() { auto* m = new Menu(ui); fill(*m); m->onStep = step; m->open(window, window.getLocalArea(this, getLocalBounds()), 172); }
     void mouseUp(const juce::MouseEvent& e) override { const int z = zone(e.x); if (z && isEnabled() && getLocalBounds().contains(e.getPosition())) { setState(buttonNormal); step(z); return; } Btn::mouseUp(e); }
     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0 && isEnabled()) step(w.deltaY > 0 ? -1 : 1); }
     bool keyPressed(const juce::KeyPress& k) override { if (k == juce::KeyPress::downKey || k == juce::KeyPress::rightKey) { step(1); return true; } if (k == juce::KeyPress::upKey || k == juce::KeyPress::leftKey) { step(-1); return true; } if (k == juce::KeyPress::returnKey || k == juce::KeyPress::spaceKey) { showList(); return true; } return false; }
@@ -363,7 +363,7 @@ public:
     bool parse(const String& t, P& out) const
     {
         const auto j = juce::JSON::parse(t); auto* o = j["params"].getDynamicObject(); if (! o) return false; int n = 0; out.name = clean(j["name"].toString()); out.extra = j["extra"];
-        for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+        for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } else out.v[k] = q->getNormalisableRange().convertFrom0to1(q->getDefaultValue()); return n > 0;      // a knob the preset does not know yet goes to its default
     }
     bool importText(const String& t) { P p; if (! parse(t, p)) return false; for (auto& [k, v] : p.v) if (auto* q = st.getParameter(k)) q->setValueNotifyingHost(q->getNormalisableRange().convertTo0to1(v)); if (setExtra) setExtra(p.extra); String n = p.name.isEmpty() ? String("Imported") : p.name; for (int i = 2; exists(n); ++i) n = p.name + " " + String(i); return save(n); }
     const std::vector<P>& all() const { return list; }
