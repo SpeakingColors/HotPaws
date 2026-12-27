@@ -62,7 +62,7 @@ struct Flames { juce::uint32 bottom[3], top[3], ground, glow, glowEnd, line; int
 inline const Flames& flameSet(int n)
 {
     static const Flames sets[] { { { 0x57FF1383, 0x80FF9000, 0xB3FFE15A }, { 0x00FF1383, 0x05FF5000, 0x0DFFA000 }, 0xff120603, 0xffFF7800, 0x00FF1383, 0xffFF9000, { 255, 140, 0 }, { 0, 90, 60 } },
-                                 { { 0x8CA428FF, 0x997A40FF, 0x9478D8FF }, { 0x00A428FF, 0x146E32FF, 0x1A5A50FF }, 0xff060318, 0xff3C5AFF, 0x00A428FF, 0xff5B6CFF, { 150, 90, 255 }, { 10, 135, 0 } } };
+                                 { { 0x8CA428FF, 0x997A40FF, 0xF26CC9F5 }, { 0x00A428FF, 0x146E32FF, 0x206450FF }, 0xff060318, 0xff3C5AFF, 0x00A428FF, 0xff5B6CFF, { 150, 90, 255 }, { 10, 135, 0 } } };
     return sets[n == 1 ? 1 : 0];
 }
 /** The big display: ranges, flames, dots and borders. */

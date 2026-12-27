@@ -1,7 +1,7 @@
 Free and open source multiband saturator: up to twelve bands, each with its own style of heat (VST3 and standalone app).
 
 **New in 0.2.1**
-- A second colour for the flames: blue and purple. Open Settings and click Flames
+- A second colour for the flames: sky blue at the base (like the meters), then blue purple, then purple. Open Settings and click Flames
 
 **New in 0.2.0**
 - 1 to 12 bands, set with one click, and a right click menu on every band: bypass, solo, mute, split, join, copy, paste, reset
