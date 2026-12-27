@@ -16,8 +16,8 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (110.6s)
--- Generating done (0.2s)
+-- Configuring done (102.1s)
+-- Generating done (0.1s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
 
@@ -29,11 +29,11 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
-  Building VST3 manifest helper for HotPaws
-  Generating HotPaws_artefacts/JuceLibraryCode/HotPaws_resources.rc
   Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
+  Generating HotPaws_artefacts/JuceLibraryCode/HotPaws_resources.rc
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
+  Building VST3 manifest helper for HotPaws
   window_test_rc_lib.vcxproj -> D:\a\HotPaws\HotPaws\build\window_test_rc_lib.dir\Release\window_test_rc_lib.lib
   HotPaws_rc_lib.vcxproj -> D:\a\HotPaws\HotPaws\build\HotPaws_rc_lib.dir\Release\HotPaws_rc_lib.lib
   -- The CXX compiler identification is MSVC 19.52.37032.0
@@ -42,7 +42,7 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (1.8s)
+  -- Configuring done (1.4s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/HotPaws/HotPaws/build/vst3_helpers/HotPaws
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -178,8 +178,8 @@ D:\a\HotPaws\HotPaws\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basic
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
-  window_test.cpp
   engine_test.cpp
+  window_test.cpp
   juce_audio_plugin_client_AAX.cpp
   juce_audio_plugin_client_AAX_utils.cpp
   juce_audio_plugin_client_ARA.cpp
