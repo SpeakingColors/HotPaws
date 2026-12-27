@@ -1,9 +1,3 @@
-      |                                         ~~~~~~~~~~~~~~~~~^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:69:51: note: shadowed declaration is here
-   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
-      |                                                   ^~
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In lambda function:
-/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:27:309: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
    27 |         if (prod.history) { undoB.sign = 4; redoB.sign = 5; for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
       |                                                                                                                                                                                                                                                                                                                     ^
 /home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:22:39: note: shadowed declaration is here
@@ -22,26 +16,19 @@
 /home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
    60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
       |                                                                                                          ^~~~~
-/home/runner/work/HotPaws/HotPaws/src/Editor.cpp: In member function ‘virtual void HotBody::timerCallback()’:
-/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:92:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   92 |     if (++tick % 6 == 0 && ! disp->dragging()) watch(); refreshName();
-      |     ^~
-/home/runner/work/HotPaws/HotPaws/src/Editor.cpp:92:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   92 |     if (++tick % 6 == 0 && ! disp->dragging()) watch(); refreshName();
-      |                                                         ^~~~~~~~~~~
-/home/runner/work/HotPaws/HotPaws/src/Processor.cpp: In static member function ‘static juce::AudioProcessorValueTreeState::ParameterLayout HotProcessor::layout()’:
-/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:11:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Auto gain", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Bands", 1, hot::kMax, 1));
-      |     ^~~
-/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:11:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Auto gain", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Bands", 1, hot::kMax, 1));
-      |                                                                ^
-/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:16:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   16 |         for (auto& d : par::range()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
-      |         ^~~
-/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:16:89: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   16 |         for (auto& d : par::range()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
-      |                                                                                         ^
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/HotPaws/HotPaws/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘void Feed::tick(double)’:
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp:28:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
    28 |     if (frozen) return; if (live) { spectrum(l.in, now, sI, in, k); spectrum(l.out, now, sO, out, k); } else for (auto* r : { &in, &out }) for (auto& v : *r) v = juce::jmax(-120., v - 1.1 * k);
@@ -56,6 +43,13 @@
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp:36:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
    36 |     if (h < .02f) return; const float w = x1 - x0, pb = PB(), H = (pb - PT) * .82f * std::pow(h, .75f), t = (float) std::fmod(feed.phase, 1000.); const int n = juce::jmax(3, juce::roundToInt(w / 34)); static const float ks[] { 1, .72f, .42f }; const auto& fl0 = flameSet(flame);
       |                           ^~~~~
+/home/runner/work/HotPaws/HotPaws/src/Processor.cpp: In static member function ‘static juce::AudioProcessorValueTreeState::ParameterLayout HotProcessor::layout()’:
+/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:11:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Auto gain", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Bands", 1, hot::kMax, 1));
+      |     ^~~
+/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:11:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   11 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("match"), "Auto gain", true)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false)); l.add(std::make_unique<C>(id("rate"), "Beat length", par::rates(), 2)); l.add(std::make_unique<C>(id("shape"), "Beat shape", par::waves(), 0)); l.add(std::make_unique<juce::AudioParameterInt>(id("count"), "Bands", 1, hot::kMax, 1));
+      |                                                                ^
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp: In member function ‘void Display::put(const juce::String&, double)’:
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp:72:211: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
    72 | void Display::put(const String& id, double v) { auto* a = feed.p.apvts.getParameter(id); if (! open.contains(id)) { open.add(id); a->beginChangeGesture(); } const float to = a->convertTo0to1((float) v); if (to != a->getValue()) a->setValueNotifyingHost(to); }
@@ -71,6 +65,12 @@
 /home/runner/work/HotPaws/HotPaws/src/Views.cpp:85:106: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
    85 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { if (w.deltaY == 0 || dragging()) return; const int i = rangeAt(e.position.x); if (i != sel && onSelect) onSelect(i); put(par::id(i, "mix"), jlimit(0., 100., feed.p.params().b[(size_t) i].mix + (w.deltaY > 0 ? 1 : -1) * (e.mods.isShiftDown() ? 1 : 4))); letGo(); }
       |                                                                                                 ~~~~~~~~~^~~~
+/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:16:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   16 |         for (auto& d : par::range()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
+      |         ^~~
+/home/runner/work/HotPaws/HotPaws/src/Processor.cpp:16:89: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   16 |         for (auto& d : par::range()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
+      |                                                                                         ^
 /home/runner/work/HotPaws/HotPaws/src/Processor.cpp: In member function ‘void HotProcessor::run(juce::AudioBuffer<float>&, bool)’:
 /home/runner/work/HotPaws/HotPaws/src/Processor.cpp:58:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
    58 |     if (auto* h = getPlayHead()) if (const auto pos = h->getPosition()) { if (const auto t = pos->getBpm()) if (*t > 1) bpm = *t; if (pos->getIsPlaying()) if (const auto q = pos->getPpqPosition()) p.beat = juce::jmax(0., *q); } p.bpm = bpm; engine.set(p);
@@ -112,19 +112,19 @@ In file included from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/mod
 [ 70%] Building CXX object CMakeFiles/HotPaws.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
 [ 71%] Linking CXX static library "HotPaws_artefacts/Release/libHot Paws Saturator_SharedCode.a"
 [ 71%] Built target HotPaws
-[ 74%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
-[ 74%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 77%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 73%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 74%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
 [ 77%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
 <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
 <command-line>: note: this is the location of the previous definition
-[ 78%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 81%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 81%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 83%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 85%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 85%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 87%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 78%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 81%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 81%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 83%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 84%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 85%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 87%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
 [ 88%] Building CXX object CMakeFiles/HotPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
 [ 90%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
 [ 91%] Building CXX object CMakeFiles/HotPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
@@ -240,7 +240,6 @@ In file included from /home/runner/work/HotPaws/HotPaws/build/_deps/juce-src/mod
 /home/runner/work/HotPaws/HotPaws/src/Processor.h:10:88: note:   by ‘virtual void HotProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
       |                                                                                        ^~~~~~~~~~~~
-[ 97%] Linking CXX executable "HotPaws_artefacts/Release/Standalone/Hot Paws Saturator"
 In file included from /home/runner/work/HotPaws/HotPaws/src/Views.h:5,
                  from /home/runner/work/HotPaws/HotPaws/src/Editor.h:2,
                  from /home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:4:
@@ -307,9 +306,10 @@ In file included from /home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:5:
 /home/runner/work/HotPaws/HotPaws/tests/window_test.cpp:37:354: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
    37 |             for (int i : { 1, 3, 4 }) { p.presets.load(i); set("r1dyn", 0); set("r2dyn", 0); play(5); const double same = rms(res) - rms(in); check(std::abs(same) < 2, "Auto gain, " + p.presets.current() + ": " + String(same, 2) + " dB"); } body.refresh(); click("Solo"); play(.5); shot("solo"); click("Solo"); click("Bypass"); play(1.5); check(wrong() == 0, "Bypass is the untouched sound, 24 samples later"); click("Bypass"); p.presets.load(0); play(4); check(wrong() < 1e-6f, "Init is the untouched sound (off by " + String(juce::Decibels::gainToDecibels(wrong()), 0) + " dB)");
       |                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~^~~~
-[ 97%] Built target HotPaws_Standalone
+[ 97%] Linking CXX executable "HotPaws_artefacts/Release/Standalone/Hot Paws Saturator"
 [ 98%] Linking CXX executable window_test_artefacts/Release/window_test
 [ 98%] Built target window_test
+[ 98%] Built target HotPaws_Standalone
 [100%] Linking CXX shared module "HotPaws_artefacts/Release/VST3/Hot Paws Saturator.vst3/Contents/x86_64-linux/Hot Paws Saturator.so"
 removing moduleinfo.json
 creating /home/runner/work/HotPaws/HotPaws/build/HotPaws_artefacts/Release/VST3/Hot Paws Saturator.vst3/Contents/Resources/moduleinfo.json
@@ -393,8 +393,8 @@ ok:   own preset saved
 ok:   a saved project comes back the same
 ok:   a preset from an older version resets the knobs it does not know
 ok:   import takes good text and refuses bad
-info: the display takes 6.81665 ms
-info: the maths for it 0.33745 ms
-info: one full picture takes 19.435 ms
+info: the display takes 5.38745 ms
+info: the maths for it 0.2656 ms
+info: one full picture takes 14.0208 ms
 ok:   closing the window ends Solo
 all passed
