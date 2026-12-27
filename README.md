@@ -14,7 +14,7 @@ A multiband saturator: up to twelve bands, each with its own style of heat. Free
 - Per band: Drive, Mix, Level, Tone, Dynamics, Feedback tuned to a tone, Width, and Turbo for extra wide stereo.
 - Movement: the beat or the level of the sound pushes the drive. Surge adds a burst of level each time the drive moves.
 - Auto gain keeps every band as loud as it was, so you judge the colour and not the volume.
-- Flames show how much is really happening in each band.
+- Flames show how much is really happening in each band, in fire or in blue and purple.
 
 ## Install
 One zip for all systems. Linux: open the `linux` folder and double click `HotPaws-Setup`. Windows: run the `.exe`. macOS: open the `.pkg`. Details, removing and the "unknown publisher" warning: `INSTALL.txt`. Works offline.

@@ -7,7 +7,7 @@ It is free and open source, made by Studio 87. It collects nothing and works ful
 # Quick start
 
 - Start with a preset that fits, for example Rave Lead, Hardstyle Kick or Bass Growl, and play.
-- Drag a dot up: that band gets hotter. The flames show how much is really happening.
+- Drag a dot up: that band gets hotter. The flames show how much is really happening. Settings, Flames switches them between Fire and Blue and purple.
 - Double click the display to split it into bands. Drag a border to move it, double click a border to join two bands.
 - Keep Auto gain on to judge the colour and not the volume. Press Bypass to compare.
 

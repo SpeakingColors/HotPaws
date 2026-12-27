@@ -57,12 +57,20 @@ private:
     void spectrum(std::vector<std::atomic<float>>& ring, unsigned at, std::vector<float>& smooth, Row& to, double k); void setSize(int order); std::unique_ptr<juce::dsp::FFT> fft; std::vector<juce::dsp::Complex<float>> a, b; std::vector<float> win, sI, sO; unsigned seen = 0; double quiet = 1; int size = 0;
 };
 
+/** Colours of the fire: three layers from the outside to the core, the ground glow, the glow in the curve and the sparks. */
+struct Flames { juce::uint32 bottom[3], top[3], ground, glow, glowEnd, line; int spark[3], young[3]; };
+inline const Flames& flameSet(int n)
+{
+    static const Flames sets[] { { { 0x57FF1383, 0x80FF9000, 0xB3FFE15A }, { 0x00FF1383, 0x05FF5000, 0x0DFFA000 }, 0xff120603, 0xffFF7800, 0x00FF1383, 0xffFF9000, { 255, 140, 0 }, { 0, 90, 60 } },
+                                 { { 0x8CA428FF, 0x997A40FF, 0x9478D8FF }, { 0x00A428FF, 0x146E32FF, 0x1A5A50FF }, 0xff060318, 0xff3C5AFF, 0x00A428FF, 0xff5B6CFF, { 150, 90, 255 }, { 10, 135, 0 } } };
+    return sets[n == 1 ? 1 : 0];
+}
 /** The big display: ranges, flames, dots and borders. */
 class Display : public kit::Tipped
 {
 public:
     Display(kit::Ui& u, Feed& f) : ui(u), feed(f) { setTitle("Display"); }
-    bool showIn = true, showOut = true; int sel = 0, vis = 1; std::function<void(int)> onSelect, onSwitch, onJoin; std::function<void(double)> onSplit; std::function<void(int, double, juce::Point<int>)> onMenu;
+    bool showIn = true, showOut = true; int sel = 0, vis = 1, flame = 0; std::function<void(int)> onSelect, onSwitch, onJoin; std::function<void(double)> onSplit; std::function<void(int, double, juce::Point<int>)> onMenu;
     void paint(Graphics&) override; void mouseDown(const juce::MouseEvent&) override; void mouseDrag(const juce::MouseEvent&) override; void mouseUp(const juce::MouseEvent&) override; void mouseMove(const juce::MouseEvent&) override; void mouseExit(const juce::MouseEvent&) override { hover = {}; } void mouseDoubleClick(const juce::MouseEvent&) override; void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
     static std::pair<double, double> edges(const hot::Params& q, int i) { return { i ? q.x[(size_t) i - 1] : 20., i < q.n - 1 ? q.x[(size_t) i] : 20000. }; } static double middle(const hot::Params& q, int i) { const auto e = edges(q, i); return std::sqrt(e.first * e.second); } Pt dotAt(int i) const { const auto q = feed.p.params(); return { X(middle(q, i)), Yd(q.b[(size_t) i].drive) }; } Pt borderAt(int i) const { return { X(feed.p.params().x[(size_t) i]), (PT + PB()) * .5f }; } bool dragging() const { return dragDot >= 0 || dragX >= 0; }
 private:
@@ -81,7 +89,7 @@ private:
     kit::Ui& ui; Feed& feed;
 };
 /** How the chosen range is bent, with the sound as a dot on the line. */
-class CurveView : public kit::Tipped { public: CurveView(Feed& f) : feed(f) { setTitle("Curve"); setTooltip("How this band is bent right now: in from left to right, out from bottom to top. The dot follows your sound."); } int sel = 0, vis = 1; void paint(Graphics&) override; private: Feed& feed; };
+class CurveView : public kit::Tipped { public: CurveView(Feed& f) : feed(f) { setTitle("Curve"); setTooltip("How this band is bent right now: in from left to right, out from bottom to top. The dot follows your sound."); } int sel = 0, vis = 1, flame = 0; void paint(Graphics&) override; private: Feed& feed; };
 /** Mono check of the chosen band: how much left and right have in common. */
 class MonoView : public kit::Tipped { public: MonoView(Feed& f) : feed(f) { setTitle("Mono check"); setTooltip("Mono check for this band: right is safe, left means it gets thinner when everything is played in mono."); } int sel = 0; void paint(Graphics&) override; private: Feed& feed; float v = 0; bool on = false; };
 class WaveView : public kit::Tipped { public: WaveView(Feed& f) : feed(f) { setTitle("Movement now"); setTooltip("The movement right now."); } int sel = 0; void paint(Graphics&) override; private: Feed& feed; };
