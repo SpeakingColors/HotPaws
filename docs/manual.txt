@@ -1,45 +1,64 @@
 # What it is
 
-Hot Paws Saturator adds heat to your sound. It can split it into up to six frequency ranges, and every range gets its own style and amount of saturation.
+Hot Paws Saturator adds heat to your sound. It can split it into up to twelve frequency bands, and every band gets its own style and amount of saturation.
 
 It is free and open source, made by Studio 87. It collects nothing and works fully offline. There is no AI in it.
 
 # Quick start
 
 - Start with a preset that fits, for example Rave Lead, Hardstyle Kick or Bass Growl, and play.
-- Drag a dot up: that range gets hotter. The flames show how much is really happening.
-- Double click the display to split it into ranges. Drag a border to move it, double click a border to join two ranges.
-- Keep Same level on to judge the colour and not the volume. Press Bypass to compare.
+- Drag a dot up: that band gets hotter. The flames show how much is really happening.
+- Double click the display to split it into bands. Drag a border to move it, double click a border to join two bands.
+- Keep Auto gain on to judge the colour and not the volume. Press Bypass to compare.
 
-# Styles
+# Types and styles
 
-- Tape is soft and round, for anything. Tube is warm with even harmonics. Hot Tube is lopsided and breaks up early on one side. Iron is slow and thick, like a transformer.
-- Crunch has a hard edge, for kicks and rave leads. Fuzz is broken and gritty.
-- Fold and Mirror fold the wave back on itself: bright and synthetic.
-- Octave adds the note one octave up. Crush sounds like an old sampler, with fewer bits and a lower rate.
+There are 48 styles in 12 types. Choose the type and the style in Character: click for the list, turn the mouse wheel, or use the arrow keys.
+
+- Clean: nearly transparent saturation. Warms and thickens a little, never dirty, even at full drive.
+- Analog saturation and Digital saturation: Glow, Console, Iron, Steel and Warm amp are the gentle side of a desk or an amp. Curve, Smooth, Arc and Sine are tidy mathematical bends.
+- Tape: Tape, Worn tape and Hot reel, soft and round.
+- Tube: Tube, Hot Tube, Push-pull and ten cat tubes with the same tube maths as Purrr Voice Channel, from the clean Kit Cat 12AU7 to the worn out Alley Cat 12AX7.
+- Transistor: Germanium, Silicon and Mosfet.
+- Analog clipper rounds the peaks off (Diode pair, One diode, Op-amp). Digital clipper cuts them straight (Hard clip, Soft knee, Lopsided).
+- Distortion and Fuzz: Overdrive, Distortion, Screech, Rave, Fuzz, Octave and Velcro, for leads, stabs and kicks.
+- Folder: Fold, Mirror and Wrap, bright and synthetic. Lo-fi: Crush, Bits and Low rate, like an old sampler.
+
+# Bands
+
+- The numbers at the top right set 1 to 12 bands at once. Split and Join work on the chosen band.
+- Right click a band for bypass, solo, mute, split, join, copy, paste, the same settings for all bands, and reset.
+- Bypassing a band passes it through untouched.
+- Many narrow bands make it work a little like an equaliser with heat: use Level, Drive and Tone per band.
 
 # Heat
 
-- Drive: how hot the range gets. At 0 the range is clean.
-- Mix: dry and hot sound of the range, blended. Both stay in time, so nothing gets hollow.
-- Level: level of the range after the heat. On, Solo and Mute work on the chosen range.
+- Drive: how hot the band gets. At 0 the band is clean.
+- Mix: dry and hot sound of the band, blended. Both stay in time, so nothing gets hollow.
+- Level: level of the band after the heat. On, Solo and Mute work on the chosen band.
 - The curve shows how the sound is bent: in from left to right, out from bottom to top. The dots follow your sound.
 
 # Character
 
-- Tone makes the range darker or brighter after the heat.
-- Dynamics to the left (Even) makes a range thick and steady. To the right (Jump) it gets more punch and more space.
-- Width: 0 is mono, good for bass. 100 is as it was, 200 is twice as wide.
+- Tone makes the band darker or brighter after the heat.
+- Dynamics to the left (Even) makes a band thick and steady. To the right (Jump) it gets more punch and more space.
 - Feedback feeds the hot sound back in, so it starts to ring and growl at the tone next to it. Tune that to a note of your track. Turn it up slowly: up high it sings by itself.
+
+# Stereo
+
+- Width: 0 is mono, good for bass. 100 is as it was, 200 is twice as wide.
+- Turbo: the right side of the band comes up to 12 ms later, so it gets really wide. Great on highs and leads, keep it off on bass.
+- The mono check shows whether the band gets thinner when everything is played in mono. Right is safe.
 
 # Movement
 
-Beat moves the drive with a wave in time with your song. The numbers are its length in beats, and Round, Down, Up and Gate are its shape; both are shared by all ranges. Level makes louder parts hotter. Amount sets how far the drive is pushed, up or down.
+- Beat moves the drive with a wave in time with your song. The numbers are its length in beats, and Round, Down, Up and Gate are its shape; both are shared by all bands. Level makes louder parts hotter. Amount sets how far the drive is pushed, up or down.
+- Surge adds a burst of level each time the drive moves: by hand, from your DAW, or with Beat and Level. The faster it moves, the bigger the burst, up to 6 dB. Then it settles back.
 
 # Output
 
-- All drive turns the drive of every range up or down together. Mix blends the whole plugin with the clean sound. Out is the output level.
-- Same level keeps every range as loud as it was. Off, more drive also gets louder.
+- All drive turns the drive of every band up or down together. Mix blends the whole plugin with the clean sound. Out is the output level.
+- Auto gain keeps every band as loud as it was. Off, more drive also gets louder.
 
 # The display
 
@@ -48,15 +67,15 @@ Mint is the sound going in, sky is the sound coming out, with the scale on the r
 # Good to know
 
 - The delay is 24 samples (half a millisecond at 48 kHz). Your DAW moves the other tracks to match.
-- With one range and Drive at 0, or on Bypass, the sound comes out untouched. With more ranges the split turns the phase a little, as in every crossover without long delay; the level stays the same.
-- Same level is measured slowly, so it does not flatten the punch. At very high drive the result can still be up to 2.5 dB quieter.
-- Measured: with a 7 kHz tone at 60 % drive the unwanted tones stay 60 to 110 dB under it, depending on the style. Crush is meant to be dirty.
-- Six ranges use about 10 % of one processor core.
+- With one band and Drive at 0, or on Bypass, the sound comes out untouched. With more bands the split turns the phase a little, as in every crossover without long delay; the level stays the same.
+- Auto gain follows the level slowly, so it does not flatten the punch, but it reacts at once when you turn Drive. At very high drive the result can still be up to 2.5 dB quieter.
+- Measured: with a 7 kHz tone at 60 % drive the unwanted tones stay at least 55 dB under it, and mostly far more, depending on the style. Crush is meant to be dirty.
+- Six bands use about 12 % of one processor core, twelve about 21 %.
 
 # Keys
 
-- A Same level, B Bypass, F Freeze, Delete joins ranges, Ctrl Z undo, Ctrl Shift Z redo.
-- Shift drag for fine steps, double click a knob for its default, the mouse wheel on a range changes its Mix, Alt click a dot turns its heat off.
+- 1 to 9 sets the number of bands, A Auto gain, B Bypass, F Freeze, Delete joins bands, Ctrl Z undo, Ctrl Shift Z redo.
+- Shift drag for fine steps, double click a knob for its default, the mouse wheel on a band changes its Mix, Alt click a dot bypasses that band.
 
 # Presets
 

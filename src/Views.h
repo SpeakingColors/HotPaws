@@ -5,7 +5,7 @@
 #include "kit/Shell.h"
 using juce::Colour; using juce::Graphics; using juce::String; using RF = juce::Rectangle<float>; using RI = juce::Rectangle<int>; using Just = juce::Justification; using Pt = juce::Point<float>;
 namespace hue { constexpr juce::uint32 hot = 0xffFF1383, good = 0xff02EBBA, sky = 0xff6CC9F5, lav = 0xffCD92FE, pur = 0xffA43DFF, yel = 0xffFFD100, org = 0xffFFA600, grey = 0xff6b6890, dark = 0xff07081a; }
-inline Colour bandCol(int i) { static constexpr juce::uint32 c[] { 0xffFF1383, 0xffFF9000, 0xffFFD100, 0xff02EBBA, 0xff6CC9F5, 0xffA43DFF }; return Colour(c[(i < 0 ? 1 : i) % 6]); }
+inline Colour bandCol(int i) { static constexpr juce::uint32 c[] { 0xffFF1383, 0xffFF9000, 0xffFFD100, 0xff02EBBA, 0xff6CC9F5, 0xffA43DFF, 0xffFE91E8, 0xffB6F23C, 0xffFF5C5C, 0xff3FA9FF, 0xffF2E9C9, 0xff00D7E8 }; return Colour(c[(i < 0 ? 1 : i) % 12]); }
 inline void well(Graphics& g, RF r, const kit::Look& L, float rad) { r = r.reduced(.5f); g.setColour(juce::Colours::black.withAlpha(.28f)); g.fillRoundedRectangle(r, rad); g.setColour(L.ln); g.drawRoundedRectangle(r, rad, 1); }
 inline void card(Graphics& g, RF r, const kit::Look& L) { g.setColour(juce::Colours::black.withAlpha(.22f)); g.fillRoundedRectangle(r.translated(0, 2), 12); r = r.reduced(.5f); g.setColour(L.pn); g.fillRoundedRectangle(r, 12); g.setGradientFill({ juce::Colours::white.withAlpha(.04f), 0, r.getY(), juce::Colours::transparentWhite, 0, r.getCentreY(), false }); g.fillRoundedRectangle(r, 12); g.setColour(L.ln); g.drawRoundedRectangle(r, 12, 1); }
 /** Text on a base line, like a canvas draws it. */
@@ -29,15 +29,6 @@ public:
 private:
     bool big, bip; int band;
 };
-/** Name and value side by side. */
-class HotBox : public kit::ValueCtl
-{
-public:
-    HotBox(kit::Ui& u, juce::RangedAudioParameter& p, const par::Def& d, float valueW) : kit::ValueCtl(u, p, d.label, d.tip, { d.show, {} }), vw(valueW) { setTitle(d.name); }
-    void paint(Graphics& g) override { const auto& L = ui.L(); g.setColour(L.ttl); g.setFont(kit::fBold(13, 0)); g.drawText(name, 0, 0, getWidth() - (int) vw, getHeight(), Just::centredLeft, false); const RF pill((float) getWidth() - vw, 0, vw, (float) getHeight()); well(g, pill, L, 6); if (hasKeyboardFocus(true)) { g.setColour(L.selbd); g.drawRoundedRectangle(pill.reduced(.5f), 6, 1); } g.setColour(L.val); g.setFont(kit::fMono(11.5f)); g.drawText(shown(), pill, Just::centred, false); }
-private:
-    float vw;
-};
 /** A few words in a dark frame, one of them chosen. */
 class Choice : public kit::Tipped
 {
@@ -52,21 +43,15 @@ public:
 private:
     kit::Ui& ui; juce::OwnedArray<kit::Btn> b; juce::ParameterAttachment at;
 };
-/** The ten styles with their little curves. */
-class Styles : public juce::Component
-{
-public:
-    Styles(kit::Ui& u, juce::RangedAudioParameter& p); void resized() override { for (int i = 0; i < b.size(); ++i) b[i]->setBounds(i % 2 * 77, juce::roundToInt((float) (i / 2) * 34.75f), 74, 32); }
-private:
-    struct One : juce::Button { One(kit::Ui&, int); void paintButton(Graphics&, bool, bool) override; kit::Ui& ui; juce::Path icon; }; juce::OwnedArray<One> b; juce::ParameterAttachment at;
-};
+/** The little curve of a style, 22 x 16. */
+juce::Path styleIcon(int style); String shortName(int style);
 
 /** What the displays show: spectra, levels and how hot every range is. */
 struct Feed
 {
     static constexpr int NP = 300; static constexpr double LO = 20, HI = 20000; using Row = std::array<double, NP>; static const Row& fr() { static const Row r = [] { Row q {}; for (int i = 0; i < NP; ++i) q[(size_t) i] = LO * std::pow(HI / LO, i / (NP - 1.)); return q; }(); return r; }
     explicit Feed(HotProcessor& q) : p(q) { in.fill(-120); out.fill(-120); }
-    HotProcessor& p; Row in, out; bool frozen = false, live = false; float lv[4] { -90, -90, -90, -90 }, pk[2] { -90, -90 };  bool clip[2] {}; std::array<float, hot::kMax> heat {}, level {}, drive {}; float lfo = 0; double phase = 0;
+    HotProcessor& p; Row in, out; bool frozen = false, live = false; float lv[4] { -90, -90, -90, -90 }, pk[2] { -90, -90 };  bool clip[2] {}; std::array<float, hot::kMax> heat {}, level {}, drive {}, mono {}; float lfo = 0; double phase = 0;
     void tick(double dt);
 private:
     void spectrum(std::vector<std::atomic<float>>& ring, unsigned at, std::vector<float>& smooth, Row& to, double k); void setSize(int order); std::unique_ptr<juce::dsp::FFT> fft; std::vector<juce::dsp::Complex<float>> a, b; std::vector<float> win, sI, sO; unsigned seen = 0; double quiet = 1; int size = 0;
@@ -77,14 +62,14 @@ class Display : public kit::Tipped
 {
 public:
     Display(kit::Ui& u, Feed& f) : ui(u), feed(f) { setTitle("Display"); }
-    bool showIn = true, showOut = true; int sel = 0, vis = 1; std::function<void(int)> onSelect, onSwitch, onJoin; std::function<void(double)> onSplit;
+    bool showIn = true, showOut = true; int sel = 0, vis = 1; std::function<void(int)> onSelect, onSwitch, onJoin; std::function<void(double)> onSplit; std::function<void(int, double, juce::Point<int>)> onMenu;
     void paint(Graphics&) override; void mouseDown(const juce::MouseEvent&) override; void mouseDrag(const juce::MouseEvent&) override; void mouseUp(const juce::MouseEvent&) override; void mouseMove(const juce::MouseEvent&) override; void mouseExit(const juce::MouseEvent&) override { hover = {}; } void mouseDoubleClick(const juce::MouseEvent&) override; void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
     static std::pair<double, double> edges(const hot::Params& q, int i) { return { i ? q.x[(size_t) i - 1] : 20., i < q.n - 1 ? q.x[(size_t) i] : 20000. }; } static double middle(const hot::Params& q, int i) { const auto e = edges(q, i); return std::sqrt(e.first * e.second); } Pt dotAt(int i) const { const auto q = feed.p.params(); return { X(middle(q, i)), Yd(q.b[(size_t) i].drive) }; } Pt borderAt(int i) const { return { X(feed.p.params().x[(size_t) i]), (PT + PB()) * .5f }; } bool dragging() const { return dragDot >= 0 || dragX >= 0; }
 private:
     struct Hit { int dot = -1, x = -1; }; struct Spark { float x, y, v, l, s; }; static constexpr float PL = 38, PR = 38, PT = 44; float W() const { return (float) getWidth(); } float PB() const { return (float) getHeight() - 22; } float span() const { return W() - PL - PR; } float X(double f) const { return PL + (float) (std::log10(juce::jlimit(20., 20000., f) / 20) / 3) * span(); } double Fx(float x) const { return 20 * std::pow(1000., (double) ((x - PL) / span())); }
     float unit() const { return (PB() - PT - 34) / 100; } float Yd(double d) const { return PB() - 14 - (float) d * unit(); } float Ys(double d) const { return PT + (float) juce::jlimit(0., 1., (-6 - d) / 84) * (PB() - PT); } Hit hit(Pt) const; int rangeAt(float x) const { const auto q = feed.p.params(); int n = 0; for (int i = 0; i < q.n - 1; ++i) n += X(q.x[(size_t) i]) < x; return n; } void put(const String& id, double v); void letGo();
     template <class F> juce::Path line(const Feed::Row& r, F y) const { juce::Path s; const auto& f = Feed::fr(); s.preallocateSpace(3 * Feed::NP + 12); for (int i = 0; i < Feed::NP; ++i) { const float yy = y(r[(size_t) i]); if (i) s.lineTo(X(f[(size_t) i]), yy); else s.startNewSubPath(X(f[0]), yy); } return s; } void flames(Graphics&, int i, float x0, float x1, float h);
-    kit::Ui& ui; Feed& feed; int dragDot = -1, dragX = -1; Hit hover; Pt last; double held = 0; juce::StringArray open; std::vector<Spark> fire; juce::Random rnd { 87 }; double lastDraw = 0; juce::Image flameImage { juce::Image::ARGB, 556, 202, true, juce::SoftwareImageType() };
+    kit::Ui& ui; Feed& feed; int dragDot = -1, dragX = -1; Hit hover; Pt last; double held = 0; juce::StringArray open; std::vector<Spark> fire; juce::Random rnd { 87 }; double lastDraw = 0; juce::Image flameImage { juce::Image::ARGB, 626, 202, true, juce::SoftwareImageType() };
 };
 /** In and out meters with their dB scale. */
 class Meters : public kit::Tipped
@@ -96,5 +81,7 @@ private:
     kit::Ui& ui; Feed& feed;
 };
 /** How the chosen range is bent, with the sound as a dot on the line. */
-class CurveView : public kit::Tipped { public: CurveView(Feed& f) : feed(f) { setTitle("Curve"); setTooltip("How this range is bent right now: in from left to right, out from bottom to top. The dot follows your sound."); } int sel = 0, vis = 1; void paint(Graphics&) override; private: Feed& feed; };
+class CurveView : public kit::Tipped { public: CurveView(Feed& f) : feed(f) { setTitle("Curve"); setTooltip("How this band is bent right now: in from left to right, out from bottom to top. The dot follows your sound."); } int sel = 0, vis = 1; void paint(Graphics&) override; private: Feed& feed; };
+/** Mono check of the chosen band: how much left and right have in common. */
+class MonoView : public kit::Tipped { public: MonoView(Feed& f) : feed(f) { setTitle("Mono check"); setTooltip("Mono check for this band: right is safe, left means it gets thinner when everything is played in mono."); } int sel = 0; void paint(Graphics&) override; private: Feed& feed; float v = 0; bool on = false; };
 class WaveView : public kit::Tipped { public: WaveView(Feed& f) : feed(f) { setTitle("Movement now"); setTooltip("The movement right now."); } int sel = 0; void paint(Graphics&) override; private: Feed& feed; };

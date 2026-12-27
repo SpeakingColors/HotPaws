@@ -102,231 +102,266 @@
   {
     "n": 21,
     "name": "Split",
-    "tip": "Split the chosen range in two (up to 6). Double click the display splits it right there."
+    "tip": "Split the chosen band in two (up to 12). Double click the display splits it right there."
   },
   {
     "n": 22,
     "name": "Join",
-    "tip": "Join the chosen range with the one next to it. Double click a border does the same."
+    "tip": "Join the chosen band with the one next to it. Double click a border does the same."
   },
   {
     "n": 23,
-    "name": "Solo",
-    "tip": "Solo: hear only this range."
+    "name": "1 band",
+    "tip": "1 band."
   },
   {
     "n": 24,
-    "name": "Curve",
-    "tip": "How this range is bent right now: in from left to right, out from bottom to top. The dot follows your sound."
+    "name": "2 bands",
+    "tip": "2 bands."
   },
   {
     "n": 25,
+    "name": "3 bands",
+    "tip": "3 bands."
+  },
+  {
+    "n": 26,
+    "name": "4 bands",
+    "tip": "4 bands."
+  },
+  {
+    "n": 27,
+    "name": "5 bands",
+    "tip": "5 bands."
+  },
+  {
+    "n": 28,
+    "name": "6 bands",
+    "tip": "6 bands."
+  },
+  {
+    "n": 29,
+    "name": "7 bands",
+    "tip": "7 bands."
+  },
+  {
+    "n": 30,
+    "name": "8 bands",
+    "tip": "8 bands."
+  },
+  {
+    "n": 31,
+    "name": "9 bands",
+    "tip": "9 bands."
+  },
+  {
+    "n": 32,
+    "name": "10 bands",
+    "tip": "10 bands."
+  },
+  {
+    "n": 33,
+    "name": "11 bands",
+    "tip": "11 bands."
+  },
+  {
+    "n": 34,
+    "name": "12 bands",
+    "tip": "12 bands."
+  },
+  {
+    "n": 35,
+    "name": "Solo",
+    "tip": "Solo: hear only this band."
+  },
+  {
+    "n": 36,
+    "name": "Curve",
+    "tip": "How this band is bent right now: in from left to right, out from bottom to top. The dot follows your sound."
+  },
+  {
+    "n": 37,
+    "name": "Mono check",
+    "tip": "Mono check for this band: right is safe, left means it gets thinner when everything is played in mono."
+  },
+  {
+    "n": 38,
     "name": "Movement now",
     "tip": "The movement right now."
   },
   {
-    "n": 26,
+    "n": 39,
     "name": "Beats",
-    "tip": "Length of the wave, in time with your song. Shared by all ranges."
+    "tip": "Length of the wave, in time with your song. Shared by all bands."
   },
   {
-    "n": 27,
+    "n": 40,
     "name": "Beats 4",
-    "tip": "Length of the wave, in time with your song. Shared by all ranges."
+    "tip": "Length of the wave, in time with your song. Shared by all bands."
   },
   {
-    "n": 28,
+    "n": 41,
     "name": "Beats 2",
-    "tip": "Length of the wave, in time with your song. Shared by all ranges."
+    "tip": "Length of the wave, in time with your song. Shared by all bands."
   },
   {
-    "n": 29,
+    "n": 42,
     "name": "Beats 1",
-    "tip": "Length of the wave, in time with your song. Shared by all ranges."
+    "tip": "Length of the wave, in time with your song. Shared by all bands."
   },
   {
-    "n": 30,
+    "n": 43,
     "name": "Beats 1/2",
-    "tip": "Length of the wave, in time with your song. Shared by all ranges."
+    "tip": "Length of the wave, in time with your song. Shared by all bands."
   },
   {
-    "n": 31,
+    "n": 44,
     "name": "Beats 1/4",
-    "tip": "Length of the wave, in time with your song. Shared by all ranges."
+    "tip": "Length of the wave, in time with your song. Shared by all bands."
   },
   {
-    "n": 32,
+    "n": 45,
     "name": "Wave",
-    "tip": "Shape of the wave. Shared by all ranges."
+    "tip": "Shape of the wave. Shared by all bands."
   },
   {
-    "n": 33,
+    "n": 46,
     "name": "Wave Round",
-    "tip": "Shape of the wave. Shared by all ranges."
+    "tip": "Shape of the wave. Shared by all bands."
   },
   {
-    "n": 34,
+    "n": 47,
     "name": "Wave Down",
-    "tip": "Shape of the wave. Shared by all ranges."
+    "tip": "Shape of the wave. Shared by all bands."
   },
   {
-    "n": 35,
+    "n": 48,
     "name": "Wave Up",
-    "tip": "Shape of the wave. Shared by all ranges."
+    "tip": "Shape of the wave. Shared by all bands."
   },
   {
-    "n": 36,
+    "n": 49,
     "name": "Wave Gate",
-    "tip": "Shape of the wave. Shared by all ranges."
+    "tip": "Shape of the wave. Shared by all bands."
   },
   {
-    "n": 37,
+    "n": 50,
     "name": "All drive",
-    "tip": "Turns the drive of every range up or down together."
+    "tip": "Turns the drive of every band up or down together."
   },
   {
-    "n": 38,
+    "n": 51,
     "name": "Total mix",
     "tip": "Dry and hot sound of the whole plugin."
   },
   {
-    "n": 39,
+    "n": 52,
     "name": "Output",
     "tip": "Output level."
   },
   {
-    "n": 40,
-    "name": "Same level",
-    "tip": "Same level: every range stays as loud as it was, so you hear the colour and not the volume. Off: more drive gets louder. Shortcut A."
+    "n": 53,
+    "name": "Auto gain",
+    "tip": "Auto gain: every band stays as loud as it was, so you hear the colour and not the volume. Off: more drive gets louder. Shortcut A."
   },
   {
-    "n": 41,
+    "n": 54,
     "name": "Bypass",
     "tip": "Bypass: compare with the untouched sound. Shortcut B."
   },
   {
-    "n": 42,
-    "name": "Tape",
-    "tip": "Tape: soft and round, for anything."
-  },
-  {
-    "n": 43,
-    "name": "Tube",
-    "tip": "Tube: warm, with even harmonics."
-  },
-  {
-    "n": 44,
-    "name": "Hot Tube",
-    "tip": "Hot Tube: lopsided and alive, breaks up early on one side."
-  },
-  {
-    "n": 45,
-    "name": "Iron",
-    "tip": "Iron: like a transformer, slow and thick."
-  },
-  {
-    "n": 46,
-    "name": "Crunch",
-    "tip": "Crunch: hard edge, for kicks and rave leads."
-  },
-  {
-    "n": 47,
-    "name": "Fuzz",
-    "tip": "Fuzz: broken and gritty."
-  },
-  {
-    "n": 48,
-    "name": "Fold",
-    "tip": "Fold: the wave folds back on itself, bright and synthetic."
-  },
-  {
-    "n": 49,
-    "name": "Mirror",
-    "tip": "Mirror: sharp folding, very bright."
-  },
-  {
-    "n": 50,
-    "name": "Octave",
-    "tip": "Octave: adds the note one octave up."
-  },
-  {
-    "n": 51,
-    "name": "Crush",
-    "tip": "Crush: old sampler, fewer bits and a lower rate."
-  },
-  {
-    "n": 52,
-    "name": "Heat on",
-    "tip": "Saturation of this range on or off. Alt click a dot does the same."
-  },
-  {
-    "n": 53,
-    "name": "Mute",
-    "tip": "Mute: take this range out."
-  },
-  {
-    "n": 54,
-    "name": "Movement",
-    "tip": "What moves the drive of this range. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
-  },
-  {
     "n": 55,
-    "name": "Movement Off",
-    "tip": "What moves the drive of this range. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
+    "name": "Band on",
+    "tip": "This band on, or bypassed: then it passes through untouched. Alt click a dot does the same, and right click has more."
   },
   {
     "n": 56,
-    "name": "Movement Beat",
-    "tip": "What moves the drive of this range. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
+    "name": "Mute",
+    "tip": "Mute: take this band out."
   },
   {
     "n": 57,
-    "name": "Movement Level",
-    "tip": "What moves the drive of this range. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
+    "name": "Type",
+    "tip": "Type of saturation. Click for the list, or use the mouse wheel or the arrow keys."
   },
   {
     "n": 58,
-    "name": "Drive",
-    "tip": "How hot this range gets. Drag its dot on the display up and down for the same."
+    "name": "Style",
+    "tip": "Straight cut at the top. For kicks and rave leads. Was called Crunch. Click for the list, or use the mouse wheel or the arrow keys: they run through all 48 styles."
   },
   {
     "n": 59,
-    "name": "Mix",
-    "tip": "Dry and hot sound of this range, blended. Both stay in time, so nothing gets hollow."
+    "name": "Movement",
+    "tip": "What moves the drive of this band. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
   },
   {
     "n": 60,
-    "name": "Level",
-    "tip": "Level of this range after the heat."
+    "name": "Movement Off",
+    "tip": "What moves the drive of this band. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
   },
   {
     "n": 61,
+    "name": "Movement Beat",
+    "tip": "What moves the drive of this band. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
+  },
+  {
+    "n": 62,
+    "name": "Movement Level",
+    "tip": "What moves the drive of this band. Off: nothing. Beat: a wave in time with your song. Level: louder parts get hotter."
+  },
+  {
+    "n": 63,
+    "name": "Drive",
+    "tip": "How hot this band gets. Drag its dot on the display up and down for the same."
+  },
+  {
+    "n": 64,
+    "name": "Mix",
+    "tip": "Dry and hot sound of this band, blended. Both stay in time, so nothing gets hollow."
+  },
+  {
+    "n": 65,
+    "name": "Level",
+    "tip": "Level of this band after the heat."
+  },
+  {
+    "n": 66,
     "name": "Tone",
     "tip": "Darker or brighter, after the heat."
   },
   {
-    "n": 62,
+    "n": 67,
     "name": "Dynamics",
-    "tip": "Left: evens the range out before the heat, thick and steady. Right: makes it jump, more punch and more space."
+    "tip": "Left: evens the band out before the heat, thick and steady. Right: makes it jump, more punch and more space."
   },
   {
-    "n": 63,
-    "name": "Width",
-    "tip": "Stereo width of this range. 0 is mono, good for bass. 100 is as it was."
-  },
-  {
-    "n": 64,
-    "name": "Movement amount",
-    "tip": "How far the movement pushes the drive up or down."
-  },
-  {
-    "n": 65,
+    "n": 68,
     "name": "Feedback",
     "tip": "Feeds the hot sound back in, so it starts to ring and growl. Up high it sings."
   },
   {
-    "n": 66,
+    "n": 69,
     "name": "Feedback tone",
     "tip": "The tone the feedback rings at. Tune it to a note of your track."
+  },
+  {
+    "n": 70,
+    "name": "Width",
+    "tip": "Stereo width of this band. 0 is mono, good for bass. 100 is as it was."
+  },
+  {
+    "n": 71,
+    "name": "Turbo",
+    "tip": "Stereo Turbo for this band: the right side comes a few milliseconds later, so it gets really wide. Great on highs and leads, keep it off on bass. Watch the mono check: some tones thin out when everything is played in mono."
+  },
+  {
+    "n": 72,
+    "name": "Movement amount",
+    "tip": "How far the movement pushes the drive up or down."
+  },
+  {
+    "n": 73,
+    "name": "Surge",
+    "tip": "A burst of level each time the drive moves: by hand, from your DAW, or with the Beat and Level movement. The faster it moves, the bigger the burst, up to 6 dB. Then it settles back."
   }
 ]
