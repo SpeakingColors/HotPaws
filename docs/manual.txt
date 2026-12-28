@@ -47,7 +47,7 @@ There are 48 styles in 12 types. Choose the type and the style in Character: cli
 # Stereo
 
 - Width: 0 is mono, good for bass. 100 is as it was, 200 is twice as wide.
-- Turbo: the right side of the band comes up to 12 ms later, so it gets really wide. Great on highs and leads, keep it off on bass.
+- Turbo: makes the band really wide, up to 30 ms, in one of two ways. Haas: the right side comes later. Very wide, great on highs and leads, but it thins out in mono, so watch the mono check. Spread: a smeared copy goes to the sides only, so it widens mono sounds too, and in mono you hear exactly the sound without it. Above about 12 ms short hits can start to sound double. Keep it off on bass.
 - The mono check shows whether the band gets thinner when everything is played in mono. Right is safe.
 
 # Movement

@@ -1,5 +1,11 @@
 Free and open source multiband saturator: up to twelve bands, each with its own style of heat (VST3 and standalone app).
 
+**New in 0.2.2**
+- Turbo now goes up to 30 ms, with 12 ms in the middle of the knob
+- New Turbo mode, Spread: widens mono sounds too and stays safe in mono. The original way is called Haas
+- New preset: Spread Lead
+- Projects and presets sound as before. If you drew automation for Turbo, draw it again: the range is larger now
+
 **New in 0.2.1**
 - A second colour for the flames: sky blue at the base (like the meters), then blue purple, then purple. Open Settings and click Flames
 
