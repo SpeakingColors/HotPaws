@@ -16,8 +16,8 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (102.1s)
--- Generating done (0.1s)
+-- Configuring done (146.1s)
+-- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
 
@@ -42,7 +42,7 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (1.4s)
+  -- Configuring done (4.0s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/HotPaws/HotPaws/build/vst3_helpers/HotPaws
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -87,11 +87,11 @@ D:\a\HotPaws\HotPaws\src\Editor.cpp(21,178): warning C4458: declaration of 'at' 
       D:\a\HotPaws\HotPaws\src\kit\Shell.h(69,51):
       see declaration of 'kit::Shell::at'
   
-D:\a\HotPaws\HotPaws\src\Editor.cpp(56,270): warning C4458: declaration of 'at' hides class member [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
+D:\a\HotPaws\HotPaws\src\Editor.cpp(57,270): warning C4458: declaration of 'at' hides class member [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
       D:\a\HotPaws\HotPaws\src\kit\Shell.h(69,51):
       see declaration of 'kit::Shell::at'
   
-D:\a\HotPaws\HotPaws\src\Editor.cpp(69,58): warning C4458: declaration of 'at' hides class member [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
+D:\a\HotPaws\HotPaws\src\Editor.cpp(70,58): warning C4458: declaration of 'at' hides class member [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
       D:\a\HotPaws\HotPaws\src\kit\Shell.h(69,51):
       see declaration of 'kit::Shell::at'
   
@@ -107,15 +107,15 @@ C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025
   (compiling source file '../src/Processor.cpp')
       C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54):
       the template instantiation context (the oldest one first) is
-          D:\a\HotPaws\HotPaws\src\Processor.cpp(29,64):
+          D:\a\HotPaws\HotPaws\src\Processor.cpp(30,64):
           see reference to function template instantiation or specialization 'std::pair<const juce::String,float>::pair<const char(&)[7],int,0>(_Other1,_Other2 &&) noexcept(false)' being compiled
           with
           [
               _Other1=const char (&)[7],
               _Other2=int
           ]
-              D:\a\HotPaws\HotPaws\src\Processor.cpp(29,60):
-              see the first reference to 'std::pair<const juce::String,float>::pair' in 'factory::<lambda_c0d149cdb86d75ebd1fca7ed58d571e9>::operator ()'
+              D:\a\HotPaws\HotPaws\src\Processor.cpp(30,60):
+              see the first reference to 'std::pair<const juce::String,float>::pair' in 'factory::<lambda_0a35f33ffa3c4ab4ce5b62b94cf01cae>::operator ()'
   
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\HotPaws\HotPaws\build\HotPaws.vcxproj]
@@ -129,14 +129,14 @@ C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025
   (compiling source file '../src/Processor.cpp')
       C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54):
       the template instantiation context (the oldest one first) is
-          D:\a\HotPaws\HotPaws\src\Processor.cpp(32,189):
+          D:\a\HotPaws\HotPaws\src\Processor.cpp(33,189):
           see reference to function template instantiation or specialization 'std::pair<const juce::String,float>::pair<const char(&)[4],factory::<unnamed-enum-Tape>,0>(_Other1,_Other2 &&) noexcept(false)' being compiled
           with
           [
               _Other1=const char (&)[4],
               _Other2=factory::<unnamed-enum-Tape>
           ]
-              D:\a\HotPaws\HotPaws\src\Processor.cpp(32,5):
+              D:\a\HotPaws\HotPaws\src\Processor.cpp(33,5):
               see the first reference to 'std::pair<const juce::String,float>::pair' in 'factory'
   
   juce_gui_extra.cpp
@@ -179,21 +179,21 @@ D:\a\HotPaws\HotPaws\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basic
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
   engine_test.cpp
-  window_test.cpp
   juce_audio_plugin_client_AAX.cpp
   juce_audio_plugin_client_AAX_utils.cpp
   juce_audio_plugin_client_ARA.cpp
+  window_test.cpp
   juce_audio_plugin_client_LV2.cpp
   juce_audio_plugin_client_Standalone.cpp
   juce_audio_plugin_client_Unity.cpp
   juce_audio_plugin_client_VST2.cpp
   juce_audio_plugin_client_VST3.cpp
-  engine_test.vcxproj -> D:\a\HotPaws\HotPaws\build\Release\engine_test.exe
 D:\a\HotPaws\HotPaws\tests\window_test.cpp(31,324): warning C4458: declaration of 't' hides class member [D:\a\HotPaws\HotPaws\build\window_test.vcxproj]
       D:\a\HotPaws\HotPaws\tests\window_test.cpp(10,102):
       see declaration of 'Run::t'
   
+  engine_test.vcxproj -> D:\a\HotPaws\HotPaws\build\Release\engine_test.exe
   HotPaws_Standalone.vcxproj -> D:\a\HotPaws\HotPaws\build\HotPaws_artefacts\Release\Standalone\Hot Paws Saturator.exe
   window_test.vcxproj -> D:\a\HotPaws\HotPaws\build\window_test_artefacts\Release\window_test.exe
-  wrote D:/a/HotPaws/HotPaws/build/parity.bin 74
+  wrote D:/a/HotPaws/HotPaws/build/parity.bin 76
   Building Custom Rule D:/a/HotPaws/HotPaws/CMakeLists.txt
